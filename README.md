@@ -61,14 +61,6 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 - ⬜ preklad práce do angličtiny (podľa zadania)
 - ⬜ návrh softvérového diela (kapitola 5), manuál v prílohe
 
-**Zistenia pilotu** (predbežné, automatické označenia pred ručnou kontrolou):
-
-- 76 % referencií je vymyslených, chimérických alebo s DOI inej práce (úzke témy 88 %, populárne 64 %).
-- Pri skutočných prácach model spoľahlivo píše autorov a názov, ale chybuje v mieste publikovania,
-  roku a čísle. Z 161 uvedených DOI patria k citovanej práci len 4.
-- Vymyslené polia model píše s nízkou istotou (autori: medián 0,08 oproti 0,68 pri správnych)
-  a vymyslené referencie sa pri opakovanom generovaní nevracajú (4 % oproti 80 %).
-
 ## Materiály k bodom 1–5
 
 ### 1. Predobhajoba (Projektový seminár 2)
