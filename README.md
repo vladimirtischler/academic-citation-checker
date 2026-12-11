@@ -8,10 +8,6 @@ no neexistujú alebo majú nesprávne údaje. Nástroje, ktoré rozhodnú, či j
 existujú. Táto práca sa pýta, **prečo** model napíše práve konkrétneho autora, rok alebo DOI.
 Referencie analyzuje pole po poli na modeli **OLMo 3 7B**, ktorý má otvorené váhy aj tréningové dáta.
 
-![Ukážka: porovnanie hodnotiteľov, HALLMARK a obrázky pilotu](docs/demo.gif)
-
-*Animácia ukazuje skutočné výstupy skriptov na dátach pilotu.*
-
 ## Obsah
 
 - [Priebežný stav](#priebežný-stav)
