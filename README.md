@@ -1,7 +1,7 @@
 # Automatic Citation Integrity Verification for LLM-Assisted Academic Writing
 
-**Diplomová práca** · Bc. Vladimír Tischler · školiteľ Mgr. Marek Šuppa
-Katedra aplikovanej informatiky, FMFI UK Bratislava · študijný program Aplikovaná informatika
+**Diplomová práca**, Bc. Vladimír Tischler, školiteľ Mgr. Marek Šuppa
+Katedra aplikovanej informatiky, FMFI UK Bratislava, študijný program Aplikovaná informatika
 
 Jazykové modely pri písaní odborných textov často uvádzajú referencie, ktoré vyzerajú vierohodne,
 no neexistujú alebo majú nesprávne údaje. Nástroje, ktoré rozhodnú, či je referencia skutočná, už
@@ -19,7 +19,7 @@ Referencie analyzuje pole po poli na modeli **OLMo 3 7B**, ktorý má otvorené 
 
 ## Priebežný stav
 
-Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
+Plán práce po fázach: ✅ hotové, 🔄 práve prebieha, ⬜ čaká ma.
 
 ### 1. Rešerš a zameranie práce ✅
 - ✅ štúdium literatúry o vymyslených referenciách (Walters & Wilder, GhostCite, CiteME a ďalšie)
@@ -65,13 +65,13 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 
 ### 1. Predobhajoba (Projektový seminár 2)
 
-- Prezentácia: [PowerPoint](thesis/Predobhajoba%20Tischler.pptx) · [PDF](thesis/Predobhajoba%20Tischler.pdf)
+- Prezentácia: [PowerPoint](thesis/Predobhajoba%20Tischler.pptx), [PDF](thesis/Predobhajoba%20Tischler.pdf)
 - 14 snímok: problém, cieľ, metodika, implementácia, pilot, výsledky, HALLMARK, ďalšie kroky.
   Poznámky pre rečníka sú v súbore PowerPoint.
 
 ### 2. Text diplomovej práce (LaTeX)
 
-- Aktuálna verzia: [Diplomova_praca.pdf](thesis/Diplomova_praca.pdf) · zdrojový LaTeX:
+- Aktuálna verzia: [Diplomova_praca.pdf](thesis/Diplomova_praca.pdf), zdrojový LaTeX:
   [thesis/dokument/](thesis/dokument/) (šablóna FMFI, `main.tex`)
 - Kapitoly:
   1. Úvod
@@ -90,7 +90,7 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 - Spustiteľná ukážka: [notebooks/demo.py](notebooks/demo.py) overí päť príkladov referencií
   (správna, zlý rok, chiméra, cudzie DOI, vymyslená)
 - Vygenerované obrázky: [results/pilot_2026-12_kaggle-t4/figures/](results/pilot_2026-12_kaggle-t4/figures/)
-- Výsledky: [report pilotu](results/pilot_2026-12_kaggle-t4/report.md) ·
+- Výsledky: [report pilotu](results/pilot_2026-12_kaggle-t4/report.md),
   [report HALLMARK](results/hallmark_dev_public_sample150/report.md)
 
 **Triedy 190 referencií z pilotu** – väčšina referencií neexistuje:
@@ -123,14 +123,14 @@ Celý zoznam literatúry je v práci. PDF článkov nie sú v repozitári pre au
 ```
 01 generovanie (Kaggle, OLMo)  ->  odpovede + pravdepodobnosti tokenov
 02 extrakcia (pravidlá + GROBID)  ->  references.csv, citácie v texte, references.bib
-03 overenie  ->  vlastné (Crossref, OpenAlex) · bibtex-updater · CiteTracer
+03 overenie  ->  vlastné (Crossref, OpenAlex), bibtex-updater, CiteTracer
 04 vyhodnotenie  ->  spoločná škála, zhoda (Cohenovo kappa), analýza pilotu, report.md
 05 HALLMARK  ->  presnosť hodnotiteľov so známou správnou odpoveďou
 06 obrázky  ->  grafy do textu práce
 ```
 
-Vlastné overenie nájde ku každej referencii najbližšiu skutočnú prácu (skóre 0,65 · názov +
-0,25 · autori + 0,10 · rok), porovná všetky polia a zaradí referenciu do triedy: správna,
+Vlastné overenie nájde ku každej referencii najbližšiu skutočnú prácu (skóre 0,65 × názov +
+0,25 × autori + 0,10 × rok), porovná všetky polia a zaradí referenciu do triedy: správna,
 skutočná s chybami, chiméra, DOI inej práce, vymyslená alebo neoveriteľná.
 
 ## Spustenie
@@ -183,14 +183,14 @@ docs/                      formát dát, zhrnutia literatúry, animácia
 | čo | na čo | odkaz |
 |---|---|---|
 | OLMo 3 7B Instruct | skúmaný model | [Hugging Face](https://huggingface.co/allenai/Olmo-3-7B-Instruct) |
-| Transformers, PyTorch | generovanie a pravdepodobnosti tokenov | [transformers](https://github.com/huggingface/transformers) · [pytorch.org](https://pytorch.org) |
+| Transformers, PyTorch | generovanie a pravdepodobnosti tokenov | [transformers](https://github.com/huggingface/transformers), [pytorch.org](https://pytorch.org) |
 | GROBID | rozdelenie referencií na polia | [github.com/kermitt2/grobid](https://github.com/kermitt2/grobid) |
-| Crossref, OpenAlex | bibliografické databázy | [api.crossref.org](https://api.crossref.org) · [openalex.org](https://openalex.org) |
+| Crossref, OpenAlex | bibliografické databázy | [api.crossref.org](https://api.crossref.org), [openalex.org](https://openalex.org) |
 | bibtex-updater | hodnotiteľ | [github.com/rpatrik96/bibtexupdater](https://github.com/rpatrik96/bibtexupdater) |
 | CiteTracer | hodnotiteľ (bez LLM) | [github.com/aaFrostnova/CiteTracer](https://github.com/aaFrostnova/CiteTracer) |
 | HALLMARK | benchmark | [github.com/rpatrik96/hallmark](https://github.com/rpatrik96/hallmark) |
-| RapidFuzz, pySBD | podobnosť textov, delenie na vety | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz) · [pySBD](https://github.com/nipunsadvilkar/pySBD) |
+| RapidFuzz, pySBD | podobnosť textov, delenie na vety | [RapidFuzz](https://github.com/rapidfuzz/RapidFuzz), [pySBD](https://github.com/nipunsadvilkar/pySBD) |
 | pandas, requests, matplotlib | tabuľky, API, grafy | [requirements.txt](requirements.txt) |
 
 ---
-Kontakt: Bc. Vladimír Tischler · tischler.vladimir@gmail.com
+Kontakt: Bc. Vladimír Tischler, tischler.vladimir@gmail.com
