@@ -73,9 +73,6 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 
 - Aktuálna verzia: [Diplomova_praca.pdf](thesis/Diplomova_praca.pdf) · zdrojový LaTeX:
   [thesis/dokument/](thesis/dokument/) (šablóna FMFI, `main.tex`)
-- Predné listy: obálka, titulný list, zadanie, čestné prehlásenie, poďakovanie, abstrakt
-  a abstract s kľúčovými slovami, obsah; zoznam literatúry podľa normy (`plainnat`,
-  [literatura.bib](thesis/dokument/literatura.bib)).
 - Kapitoly:
   1. Úvod
   2. **Súčasný stav riešenej problematiky** – ucelená kapitola: vymyslené referencie vo výstupoch
