@@ -40,14 +40,22 @@ mechanistickej interpretovateľnosti.
 \section*{Prínos práce}
 
 \begin{itemize}
-  \item Návrh a implementácia postupu, ktorý z odpovede modelu extrahuje referencie
-    a citácie v texte, rozdelí referencie na polia a každé pole overí voči databázam
-    Crossref a OpenAlex.
-  \item Porovnanie vlastného overenia s existujúcimi nástrojmi bibtex-updater
-    a CiteTracer na výstupoch modelu aj na benchmarku so známou správnou odpoveďou.
-  \item Pilotný experiment s modelom OLMo, ktorý mapuje, ktoré polia model najčastejšie
-    vymýšľa a ako sa pri nich správajú pravdepodobnosti tokenov a stabilita pri
-    opakovanom generovaní.
+  \item Postup, ktorý z odpovede modelu extrahuje referencie a citácie v texte,
+    rozdelí referencie na polia a každé pole overí voči bibliografickým databázam.
+    Na rozhodnutie, či je referencia skutočná, práca prepoužije existujúci nástroj,
+    ktorého presnosť overí na benchmarku so známou správnou odpoveďou.
+  \item Analýza vymyslených referencií pole po poli na open-source modeloch
+    v hlavnom experimente s viacerými témami a odbormi: ktoré polia model vymýšľa
+    najčastejšie a ako chybné hodnoty súvisia s realitou odboru (autori z témy,
+    typické časopisy, vzory DOI vydavateľov).
+  \item Analýza správania modelu pri generovaní chybných polí: pravdepodobnosti
+    tokenov, stabilita pri opakovanom generovaní a reakcia na kontrafaktuálne
+    zmeny promptu.
+  \item Hľadanie príčin konkrétnych chybných hodnôt metódami mechanistickej
+    interpretovateľnosti a vyhľadaním fragmentov referencií v tréningových dátach
+    modelu.
+  \item Pilotný experiment s modelom OLMo, ktorý postup overil a priniesol prvé
+    zistenia pre hlavný experiment.
 \end{itemize}
 
 \section*{Štruktúra práce}
