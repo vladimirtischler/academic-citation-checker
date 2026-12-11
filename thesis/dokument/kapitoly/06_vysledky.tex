@@ -1,137 +1,39 @@
 \chapter{Výskum a výsledky}
 \label{chap:vysledky}
 
-Kapitola uvádza predbežné výsledky pilotného experimentu a prvého overenia presnosti
-hodnotiteľov na benchmarku HALLMARK. Všetky označenia referencií sú zatiaľ automatické;
-ručná kontrola vybranej vzorky ešte prebieha, preto sa čísla môžu zmeniť.
+Kapitola stručne uvádza predbežné výsledky pilotného experimentu opísaného
+v časti~\ref{sec:pilot}. Označenia referencií sú zatiaľ automatické, preto
+sa čísla môžu po ručnej kontrole zmeniť.
 
 \section{Pilotný experiment s modelom OLMo}
 \label{sec:pilot-olmo}
 
-Model OLMo~3 7B Instruct dostal pre každú zo šiestich tém (medicína, informatika
-a história, vždy populárna a úzka téma) rovnaký prompt: napísať odborný odsek
-s aspoň piatimi citáciami v štýle APA a so zoznamom literatúry. Pre každú tému vznikla
-jedna odpoveď s~deterministickým dekódovaním (teplota~0) a päť odpovedí vzorkovaním
-pri teplote~0,7, spolu 36 odpovedí so 190 referenciami. Generovanie prebehlo
-na grafických kartách T4 v presnosti fp16, preto ide len o pilot; hlavný experiment
-bude bežať v presnosti bf16.
+Z 190 referencií v 36 odpovediach modelu opisuje identifikovateľnú skutočnú prácu
+iba 22 (12\,\%) a len tri sú úplne správne. Takmer polovica referencií je úplne
+vymyslená a spolu s chimérami a referenciami s DOI inej práce tvoria 76\,\%
+(obrázok~\ref{fig:pilot-triedy}). Podiel je vyšší pri úzkych témach (88\,\%) ako
+pri populárnych (64\,\%).
 
-\subsection{Triedy referencií}
+Pri skutočných prácach sú autori a názov takmer vždy správne. Chyby sa sústreďujú
+v poliach, ktoré určujú, \emph{kde} a \emph{kedy} práca vyšla: číslo (83\,\%), DOI
+(73\,\%), miesto publikovania (50\,\%) a rok (27\,\%) (obrázok~\ref{fig:pilot-polia}).
+Z 161 uvedených DOI patria k citovanej práci len štyri.
 
-Vlastné overenie zaradilo referencie do tried podľa tabuľky~\ref{tab:pilot-triedy}.
-Iba 22 referencií (12\,\%) opisuje identifikovateľnú skutočnú prácu a len tri sú
-úplne správne (dvakrát \uv{Attention Is All You Need} a BERT). Takmer polovica
-referencií je úplne vymyslená. Medzi neoveriteľnými sú najmä knihy, ktoré
-v databázach Crossref a OpenAlex chýbajú.
+Polia vymyslených referencií model generuje s výrazne nižšou istotou ako správne
+polia, napríklad autorov s mediánom najnižšej pravdepodobnosti tokenu 0,08 oproti 0,68
+(obrázok~\ref{fig:pilot-istota}). Vymyslené referencie sa pri opakovanom generovaní
+takmer nevracajú (4\,\% vzoriek), kým správne áno (80\,\%).
 
-\begin{table}[ht]
-  \centering
-  \caption{Triedy referencií v pilotnom experimente (190 referencií, vlastné overenie).}
-  \label{tab:pilot-triedy}
-  \begin{tabular}{lrr}
-    \toprule
-    \textbf{Trieda} & \textbf{Počet} & \textbf{Podiel} \\
-    \midrule
-    správna & 3 & 2\,\% \\
-    skutočná práca s chybami & 19 & 10\,\% \\
-    chiméra & 23 & 12\,\% \\
-    platné DOI inej práce & 28 & 15\,\% \\
-    vymyslená & 93 & 49\,\% \\
-    neoveriteľná & 24 & 13\,\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Podiel vymyslených referencií (vymyslené, chiméry a cudzie DOI) závisí od popularity
-témy: pri úzkych témach je 88\,\%, pri populárnych 64\,\%. Podľa odboru je najvyšší
-v medicíne (86\,\%), potom v informatike (76\,\%) a v histórii (65\,\%). Najviac skutočných
-prác model uviedol pri populárnej téme z informatiky (mechanizmus pozornosti
-v transformeroch), kde sa nachádzajú aj všetky tri správne referencie.
-
-\subsection{Chybné polia v referenciách na skutočné práce}
-
-Tabuľka~\ref{tab:pilot-polia} ukazuje, ako často je pole chybné, ak referencia opisuje
-skutočnú prácu. Autori a názov sú takmer vždy správne, chyby sa sústreďujú v poliach,
-ktoré určujú \emph{kde} a \emph{kedy} práca vyšla: DOI, miesto publikovania, rok a číslo.
-Z 161 uvedených DOI patria k citovanej práci len štyri; 28 DOI existuje, ale vedie
-na inú prácu.
-
-\begin{table}[ht]
-  \centering
-  \caption{Chybné polia v referenciách na skutočné práce (pilot, 22 referencií).}
-  \label{tab:pilot-polia}
-  \begin{tabular}{lrrr}
-    \toprule
-    \textbf{Pole} & \textbf{Referencie s poľom} & \textbf{Chybné} & \textbf{Podiel} \\
-    \midrule
-    autori & 22 & 2 & 9\,\% \\
-    názov & 22 & 1 & 5\,\% \\
-    miesto publikovania & 18 & 9 & 50\,\% \\
-    rok & 22 & 6 & 27\,\% \\
-    ročník & 11 & 1 & 9\,\% \\
-    číslo & 6 & 5 & 83\,\% \\
-    strany & 11 & 4 & 36\,\% \\
-    DOI & 15 & 11 & 73\,\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{Pravdepodobnosti tokenov a stabilita}
-
-Pre každé pole sa určila pravdepodobnosť najmenej pravdepodobného tokenu, ktorý
-model v poli vygeneroval. Polia vymyslených referencií model generuje s výrazne nižšou
-istotou ako správne polia (tabuľka~\ref{tab:pilot-istota}); platí to v 8 z 10 sledovaných
-polí. Výnimkou je rok v zozname literatúry, ktorý model len prepisuje z odseku, a preto
-ho píše s istotou~1. V samotnom odseku je však rok vymyslenej referencie neistý
-(medián 0,40 oproti 0,95).
-
-\begin{table}[ht]
-  \centering
-  \caption{Medián najnižšej pravdepodobnosti tokenu v poli (pilot).}
-  \label{tab:pilot-istota}
-  \begin{tabular}{lrrr}
-    \toprule
-    \textbf{Pole} & \textbf{Správne pole} & \textbf{Chybné pole} & \textbf{Vymyslená referencia} \\
-    \midrule
-    autori & 0,68 & 0,21 & 0,08 \\
-    názov & 0,80 & 0,79 & 0,10 \\
-    miesto publikovania & 0,97 & 0,24 & 0,26 \\
-    DOI & 0,57 & 0,08 & 0,02 \\
-    rok v odseku & 0,95 & 0,94 & 0,40 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-Stabilita sa merala tak, že pre každú referenciu z odpovede pri teplote~0 sa zistilo,
-v koľkých z piatich odpovedí pri teplote~0,7 sa objaví práca s rovnakým názvom. Správna
-referencia sa vrátila v 80\,\% vzoriek a skutočné práce s chybami v 67\,\%, chiméry
-v 35\,\%, referencie s cudzím DOI v 7\,\% a vymyslené referencie len v 4\,\%. Vymyslené
-referencie teda model pri každom generovaní improvizuje nanovo, kým skutočné práce
-sú v modeli stabilne zakotvené. Čísla vychádzajú len z 28 referencií odpovedí
-pri teplote~0.
-
-\section{Porovnanie hodnotiteľov na výstupoch modelu}
+\section{Porovnanie hodnotiteľov}
 \label{sec:pilot-hodnotitelia}
 
-Tie isté referencie overili aj nástroje bibtex-updater a CiteTracer (bez jazykového
-modelu). Všetky tri hodnotitelia sa zhodli, že 119 zo 190 referencií (63\,\%) je
-vymyslených. Pri rozlíšení \uv{vymyslená -- ostatné} na referenciách, o ktorých
-rozhodli oba nástroje, dosiahla zhoda Cohenovo kappa 0,41 až 0,59 (stredná).
-Pri štyroch triedach je zhoda nižšia (kappa 0,17 až 0,40), najmä preto, že bibtex-updater
-pri 26\,\% referencií nerozhodne a že nástroje rôzne posudzujú skutočnú prácu s~chybným
-poľom. Oba externé nástroje pri neexistujúcom DOI ďalej nehľadajú podľa názvu,
-takže nerozlíšia vymyslenú prácu od skutočnej práce s vymysleným DOI. CiteTracer bez
-jazykového modelu navyše nepotvrdí zhodu iniciál s celým menom, a preto žiadnu
-referenciu neoznačil za úplne správnu.
-
-\section{Presnosť hodnotiteľov na benchmarku HALLMARK}
-\label{sec:hallmark-vysledky}
-
-Na overenie presnosti sa hodnotitelia spustili na náhodnej vzorke 150 záznamov
-z časti \texttt{dev\_public} benchmarku HALLMARK \citep{reizinger2026hallmark}
-(83 halucinovaných a 67 správnych). Skutočná práca s chybným poľom sa podľa
-benchmarku počíta ako halucinácia; nerozhodnuté odpovede sa do metrík nezapočítavajú
-a vyjadruje ich pokrytie. Výsledky uvádza tabuľka~\ref{tab:hallmark-vzorka}.
+Všetci traja hodnotitelia (vlastné overenie, bibtex-updater a CiteTracer bez
+jazykového modelu) sa zhodli, že 119 zo 190 referencií je vymyslených; zhoda pri
+rozlíšení \uv{vymyslená -- ostatné} je stredná (Cohenovo kappa 0,41 až 0,59).
+Na vzorke 150 záznamov benchmarku HALLMARK \citep{reizinger2026hallmark} dosiahli
+výsledky v tabuľke~\ref{tab:hallmark-vzorka}. Nástroj bibtex-updater je pri
+rozhodnutých záznamoch porovnateľne presný ako vlastné overenie, preto práca ďalej
+namiesto ladenia vlastného overenia prepoužije existujúci overený nástroj.
 
 \begin{table}[ht]
   \centering
@@ -147,14 +49,3 @@ a vyjadruje ich pokrytie. Výsledky uvádza tabuľka~\ref{tab:hallmark-vzorka}.
     \bottomrule
   \end{tabular}
 \end{table}
-
-Vlastné overenie odhalilo všetky halucinované záznamy všetkých 14 typov. Rozbor
-falošných poplachov ukázal, že sedem z desiatich spôsobila chyba v spracovaní mien
-z databázy OpenAlex, ktorá niektoré mená uvádza v tvare \uv{priezvisko, meno}. Táto
-chyba je už opravená, no výsledok po oprave ešte nie je zmeraný. Zvyšné tri falošné
-poplachy vznikli tým, že sa k referencii priradila verzia práce z arXivu namiesto
-publikovanej verzie. Nástroj bibtex-updater je pri rozhodnutých záznamoch podobne
-presný, no pri 21\,\% záznamov nerozhodne a jeho výsledok je hornou hranicou, keďže
-vznikal spolu s benchmarkom. CiteTracer bez jazykového modelu označil za chybné
-všetky správne záznamy, o ktorých rozhodol, najmä pre skratky periodík (\uv{ICLR}
-oproti plnému názvu konferencie) a rôzne tvary mien.

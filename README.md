@@ -80,7 +80,7 @@ Plán práce po fázach: ✅ hotové, 🔄 práve prebieha, ⬜ čaká ma.
   3. Cieľ práce
   4. Metodika práce a metódy skúmania (postup v 7 krokoch, hodnotitelia, pilotný experiment)
   5. Návrh softvérového diela
-  6. **Výskum a výsledky** – rozpísaná kapitola s výsledkami pilotu a HALLMARK
+  6. **Výskum a výsledky** – stručné predbežné výsledky pilotu a HALLMARK
   7. Interpretácia výsledkov a diskusia
   8. Záver
 
