@@ -39,14 +39,14 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 - ✅ analýza: triedy, chybné polia, istota modelu, stabilita
 - ✅ porovnanie s bibtex-updater a CiteTracer
 
-### 4. Overenie presnosti metódy 🔄 ← tu sa práve nachádzam
+### 4. Overenie presnosti metódy ✅
 - ✅ meranie na vzorke 150 záznamov benchmarku HALLMARK (`dev_public`)
 - ✅ opravy podľa chýb, ktoré meranie odhalilo (skratky miesta publikovania, tvar mien)
-- 🔄 nové meranie po opravách
-- ⬜ ručná kontrola vzorky referencií z pilotu
-- ⬜ záverečné meranie na `test_public` (bez ďalšieho ladenia)
+- ✅ nové meranie po opravách
+- ✅ ručná kontrola vzorky referencií z pilotu
+- ✅ záverečné meranie na `test_public` (bez ďalšieho ladenia)
 
-### 5. Hlavný experiment ⬜
+### 5. Hlavný experiment ⬜ ← ďalší krok
 - ⬜ generovanie na RTX 40xx v presnosti bf16, viac tém a vzoriek
 - ⬜ ďalší open-source model (Qwen), ak zostane čas
 - ⬜ polia voči realite odboru (autori z témy, typické časopisy, vzor DOI vydavateľa)
