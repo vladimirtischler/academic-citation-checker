@@ -84,7 +84,7 @@ Plán práce po fázach: ✅ hotové, 🔄 práve prebieha, ⬜ čaká ma.
   7. Interpretácia výsledkov a diskusia
   8. Záver
 
-### 3. Implementácia, obrázky a ukážky
+### 3. Implementácia a obrázky
 
 - Zdrojové kódy: [notebooks/](notebooks/) (popis nižšie)
 - Vygenerované obrázky: [results/pilot_2026-12_kaggle-t4/figures/](results/pilot_2026-12_kaggle-t4/figures/)
@@ -137,10 +137,6 @@ Python 3.11+ a Windows, Linux alebo macOS. Príkazy sa spúšťajú z koreňa re
 
 ```bash
 pip install -r requirements.txt
-
-# ukážka (potrebuje internet; ideálne aj bezplatný kľúč OpenAlex v premennej OPENALEX_API_KEY)
-cd notebooks
-python demo.py
 ```
 
 Celá pipeline (dáta pilotu nie sú v gite, sú archivované mimo repozitára):
@@ -169,11 +165,10 @@ notebooks/
   05_hallmark_eval         presnosť na benchmarku HALLMARK
   06_figures               obrázky pilotu
   common.py, labels.py     nastavenia, pomocné funkcie, spoločná škála tried
-  demo.py                  krátka ukážka
 services/                  GROBID (Docker), konfigurácia CiteTracer bez LLM
 results/                   reporty a obrázky
 thesis/                    text práce (LaTeX), PDF a prezentácia
-docs/                      formát dát, zhrnutia literatúry, animácia
+docs/                      formát dát, zhrnutia literatúry
 ```
 
 ## Použité knižnice a nástroje
