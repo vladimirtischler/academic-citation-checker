@@ -1,0 +1,62 @@
+\chapter{Úvod}
+\label{chap:uvod}
+
+Veľké jazykové modely sa stali bežným pomocníkom pri písaní odborných textov. Študenti
+aj výskumníci ich používajú na prvé návrhy textu, zhrnutia literatúry či
+na vyhľadanie zdrojov. Jazykový model však text nevyhľadáva, ale generuje, a preto
+dokáže vytvoriť bibliografickú referenciu, ktorá vyzerá úplne vierohodne, no v skutočnosti
+neexistuje alebo obsahuje nesprávne údaje. Už prvé systematické merania ukázali, že
+model GPT-3.5 vymyslel 55\,\% a model GPT-4 18\,\% referencií, ktoré uviedol
+\citep{walters2023fabrication}.
+
+Problém sa medzitým presunul z experimentov do publikovanej literatúry. Medzi 4\,841
+prácami prijatými na konferenciu NeurIPS 2025 sa našlo 53 prác s vymyslenými citáciami,
+ktoré prešli recenzným konaním \citep{reizinger2026hallmark}, a podobné nálezy sa objavili
+aj v prácach z konferencií ACL, NAACL a EMNLP \citep{sakai2026hallucitation} či
+v biomedicínskej literatúre \citep{topaz2026lancet}. Vymyslená referencia pritom
+nie je len formálnou chybou: oslabuje dôveryhodnosť práce, zvyšuje záťaž recenzentov
+a čitateľa môže zaviesť k zdroju, ktorý tvrdenie nepodporuje alebo vôbec neexistuje.
+
+Na tento problém už vznikli viaceré nástroje, ktoré referenciu porovnajú
+s bibliografickými databázami a rozhodnú, či je skutočná alebo vymyslená, napríklad
+CiteTracer \citep{li2026citetracer}, bibtex-updater \citep{reizinger2026bibtexupdater}
+alebo RefChecker \citep{russinovich2026refchecker}, a na ich porovnanie aj benchmarky.
+Tieto nástroje odpovedajú na otázku, \emph{či} je referencia chybná. Menej sa však vie
+o tom, \emph{prečo} model vygeneruje práve konkrétnu chybnú hodnotu: prečo uvedie práve
+tohto autora, tento rok alebo DOI, ktoré vedie na úplne iný článok. Väčšina štúdií
+navyše skúma komerčné modely, do ktorých vnútorného fungovania ani tréningových dát
+nie je prístup.
+
+\section*{Cieľ práce}
+
+Cieľom práce je analyzovať halucinované bibliografické referencie pole po poli
+(autori, názov, miesto publikovania -- časopis alebo zborník --, rok, ročník, strany, DOI) a hľadať príčiny vzniku
+konkrétnych chybných hodnôt. Práca sa zameriava na model s otvorenými váhami
+aj otvorenými tréningovými dátami (OLMo), čo umožňuje kombinovať overenie voči
+bibliografickým databázam s analýzou správania modelu: opakovaným generovaním,
+pravdepodobnosťami tokenov a neskôr aj kontrafaktuálnymi promptmi a metódami
+mechanistickej interpretovateľnosti.
+
+\section*{Prínos práce}
+
+\begin{itemize}
+  \item Návrh a implementácia postupu, ktorý z odpovede modelu extrahuje referencie
+    a citácie v texte, rozdelí referencie na polia a každé pole overí voči databázam
+    Crossref a OpenAlex.
+  \item Porovnanie vlastného overenia s existujúcimi nástrojmi bibtex-updater
+    a CiteTracer na výstupoch modelu aj na benchmarku so známou správnou odpoveďou.
+  \item Pilotný experiment s modelom OLMo, ktorý mapuje, ktoré polia model najčastejšie
+    vymýšľa a ako sa pri nich správajú pravdepodobnosti tokenov a stabilita pri
+    opakovanom generovaní.
+\end{itemize}
+
+\section*{Štruktúra práce}
+
+Kapitola~\ref{chap:sucasny_stav} zhŕňa súčasný stav: výskyt vymyslených
+referencií vo výstupoch modelov a v publikovanej literatúre, typológie chýb,
+nástroje a benchmarky na overovanie referencií a metódy analýzy výstupu modelu.
+Kapitola~\ref{chap:ciel} formuluje cieľ a zameranie práce.
+Kapitola~\ref{chap:metodika} opisuje metodiku vrátane postupu analýzy, úlohy
+existujúcich nástrojov a pilotného experimentu. Kapitola~\ref{chap:navrh_softveru}
+predstavuje návrh softvéru, kapitola~\ref{chap:vysledky} výsledky
+a kapitola~\ref{chap:diskusia} ich diskusiu. Kapitola~\ref{chap:zaver} prácu uzatvára.

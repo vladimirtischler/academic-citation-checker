@@ -1,0 +1,414 @@
+% =====================================================================
+% Literatúra k sekcii "Prehľad metód analýzy výstupu modelu"
+% Záznamy označené TODO neboli v session overené z primárneho zdroja.
+% =====================================================================
+
+% ---------- Black-box metódy a samovysvetlenia ----------
+
+@article{li2016erasure,
+  author  = {Li, Jiwei and Monroe, Will and Jurafsky, Dan},
+  title   = {Understanding Neural Networks through Representation Erasure},
+  journal = {arXiv preprint arXiv:1612.08220},
+  year    = {2016}
+}
+
+@inproceedings{holtzman2020curious,
+  author    = {Holtzman, Ari and Buys, Jan and Du, Li and Forbes, Maxwell and Choi, Yejin},
+  title     = {The Curious Case of Neural Text Degeneration},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2020},
+  note      = {arXiv:1904.09751}
+}
+
+@inproceedings{agrawal2024hallucinating,
+  author    = {Agrawal, Ayush and Suzgun, Mirac and Mackey, Lester and Kalai, Adam Tauman},
+  title     = {Do Language Models Know When They're Hallucinating References?},
+  booktitle = {Findings of the Association for Computational Linguistics: EACL 2024},
+  year      = {2024},
+  url       = {https://aclanthology.org/2024.findings-eacl.62/}
+}
+
+@inproceedings{turpin2023unfaithful,
+  author    = {Turpin, Miles and Michael, Julian and Perez, Ethan and Bowman, Samuel R.},
+  title     = {Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  note      = {arXiv:2305.04388}
+}
+
+@article{lanham2023faithfulness,
+  author  = {Lanham, Tamera and Chen, Anna and Radhakrishnan, Ansh and Steiner, Benoit and Denison, Carson and others},
+  title   = {Measuring Faithfulness in Chain-of-Thought Reasoning},
+  journal = {arXiv preprint arXiv:2307.13702},
+  year    = {2023}
+}
+
+@article{chen2025reasoning,
+  author  = {Chen, Yanda and Benton, Joe and Radhakrishnan, Ansh and Uesato, Jonathan and Denison, Carson and others},
+  title   = {Reasoning Models Don't Always Say What They Think},
+  journal = {arXiv preprint arXiv:2505.05410},
+  year    = {2025}
+}
+
+% ---------- Atribúcia na vstupné tokeny ----------
+
+@article{simonyan2013saliency,
+  author  = {Simonyan, Karen and Vedaldi, Andrea and Zisserman, Andrew},
+  title   = {Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps},
+  journal = {arXiv preprint arXiv:1312.6034},
+  year    = {2013}
+}
+
+@article{shrikumar2016blackbox,
+  author  = {Shrikumar, Avanti and Greenside, Peyton and Shcherbina, Anna and Kundaje, Anshul},
+  title   = {Not Just a Black Box: Learning Important Features through Propagating Activation Differences},
+  journal = {arXiv preprint arXiv:1605.01713},
+  year    = {2016}
+}
+
+@inproceedings{sundararajan2017axiomatic,
+  author    = {Sundararajan, Mukund and Taly, Ankur and Yan, Qiqi},
+  title     = {Axiomatic Attribution for Deep Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  pages     = {3319--3328},
+  year      = {2017}
+}
+
+@inproceedings{yin2022contrastive,
+  author    = {Yin, Kayo and Neubig, Graham},
+  title     = {Interpreting Language Models with Contrastive Explanations},
+  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {184--198},
+  year      = {2022},
+  note      = {arXiv:2202.10419}
+}
+
+@inproceedings{jain2019attention,
+  author    = {Jain, Sarthak and Wallace, Byron C.},
+  title     = {Attention is not Explanation},
+  booktitle = {Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics (NAACL)},
+  pages     = {3543--3556},
+  year      = {2019}
+}
+
+@inproceedings{sarti2023inseq,
+  author    = {Sarti, Gabriele and Feldhus, Nils and Sickert, Ludwig and van der Wal, Oskar and Nissim, Malvina and Bisazza, Arianna},
+  title     = {Inseq: An Interpretability Toolkit for Sequence Generation Models},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (System Demonstrations)},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.acl-demo.40}
+}
+
+@article{kokhlikyan2020captum,
+  author  = {Kokhlikyan, Narine and Miglani, Vivek and Martin, Miguel and Wang, Edward and Alsallakh, Bilal and others},
+  title   = {Captum: A Unified and Generic Model Interpretability Library for PyTorch},
+  journal = {arXiv preprint arXiv:2009.07896},
+  year    = {2020}
+}
+
+% ---------- Mechanistická interpretovateľnosť ----------
+
+% TODO: overiť – blogový príspevok, nie recenzovaný článok
+@misc{nostalgebraist2020logitlens,
+  author       = {nostalgebraist},
+  title        = {Interpreting {GPT}: the Logit Lens},
+  howpublished = {LessWrong (blog)},
+  year         = {2020}
+}
+
+@article{belrose2023tuned,
+  author  = {Belrose, Nora and others},
+  title   = {Eliciting Latent Predictions from Transformers with the Tuned Lens},
+  journal = {arXiv preprint arXiv:2303.08112},
+  year    = {2023}
+}
+
+@inproceedings{meng2022locating,
+  author    = {Meng, Kevin and Bau, David and Andonian, Alex and Belinkov, Yonatan},
+  title     = {Locating and Editing Factual Associations in {GPT}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  note      = {arXiv:2202.05262}
+}
+
+@inproceedings{geva2023dissecting,
+  author    = {Geva, Mor and Bastings, Jasmijn and Filippova, Katja and Globerson, Amir},
+  title     = {Dissecting Recall of Factual Associations in Auto-Regressive Language Models},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {12216--12235},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.751}
+}
+
+@article{belinkov2022probing,
+  author  = {Belinkov, Yonatan},
+  title   = {Probing Classifiers: Promises, Shortcomings, and Advances},
+  journal = {Computational Linguistics},
+  volume  = {48},
+  number  = {1},
+  pages   = {207--219},
+  year    = {2022},
+  doi     = {10.1162/coli_a_00422}
+}
+
+@misc{templeton2024scaling,
+  author       = {Templeton, Adly and Conerly, Tom and Marcus, Jonathan and Lindsey, Jack and Bricken, Trenton and others},
+  title        = {Scaling Monosemanticity: Extracting Interpretable Features from {Claude 3 Sonnet}},
+  howpublished = {Transformer Circuits Thread},
+  year         = {2024},
+  url          = {https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html}
+}
+
+@inproceedings{ferrando2025entity,
+  author    = {Ferrando, Javier and Obeso, Oscar and Rajamanoharan, Senthooran and Nanda, Neel},
+  title     = {Do {I} Know This Entity? Knowledge Awareness and Hallucinations in Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2411.14257}
+}
+
+@misc{ameisen2025circuit,
+  author       = {Ameisen, Emmanuel and Lindsey, Jack and Pearce, Adam and Gurnee, Wes and Turner, Nicholas L. and Chen, Brian and Citro, Craig and others},
+  title        = {Circuit Tracing: Revealing Computational Graphs in Language Models},
+  howpublished = {Transformer Circuits Thread},
+  year         = {2025},
+  url          = {https://transformer-circuits.pub/2025/attribution-graphs/methods.html}
+}
+
+@misc{lindsey2025biology,
+  author       = {Lindsey, Jack and Gurnee, Wes and Ameisen, Emmanuel and Chen, Brian and Pearce, Adam and Turner, Nicholas L. and others},
+  title        = {On the Biology of a Large Language Model},
+  howpublished = {Transformer Circuits Thread},
+  year         = {2025},
+  url          = {https://transformer-circuits.pub/2025/attribution-graphs/biology.html}
+}
+
+@misc{circuittracer2025,
+  author       = {Hanna, Michael and Piotrowski, Mateusz and Lindsey, Jack and Ameisen, Emmanuel},
+  title        = {circuit-tracer: Open-Source Tools for Generating Attribution Graphs},
+  howpublished = {GitHub repozitár safety-research/circuit-tracer; oznámenie: \url{https://www.anthropic.com/research/open-source-circuit-tracing}},
+  year         = {2025}
+}
+
+@inproceedings{turner2024steering,
+  author    = {Turner, Alexander Matt and Thiergart, Lisa and Leech, Gavin and Udell, David and Vazquez, Juan J. and Mini, Ulisse and MacDiarmid, Monte},
+  title     = {Steering Language Models With Activation Engineering},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {Pôvodne arXiv:2308.10248 pod názvom ``Activation Addition: Steering Language Models Without Optimization''}
+}
+
+@article{rimsky2023caa,
+  author  = {Rimsky, Nina and Gabrieli, Nick and Schulz, Julian and Tong, Meg and Hubinger, Evan and Turner, Alexander Matt},
+  title   = {Steering {Llama 2} via Contrastive Activation Addition},
+  journal = {arXiv preprint arXiv:2312.06681},
+  year    = {2023}
+}
+
+% ---------- Atribúcia na tréningové dáta ----------
+
+@article{liu2025olmotrace,
+  author  = {Liu, Jiacheng and Blanton, Taylor and Elazar, Yanai and Min, Sewon and others},
+  title   = {{OLMoTrace}: Tracing Language Model Outputs Back to Trillions of Training Tokens},
+  journal = {arXiv preprint arXiv:2504.07096},
+  year    = {2025}
+}
+
+@article{liu2024infinigram,
+  author  = {Liu, Jiacheng and Min, Sewon and Zettlemoyer, Luke and Choi, Yejin and Hajishirzi, Hannaneh},
+  title   = {Infini-gram: Scaling Unbounded n-gram Language Models to a Trillion Tokens},
+  journal = {arXiv preprint arXiv:2401.17377},
+  year    = {2024}
+}
+
+@article{grosse2023influence,
+  author  = {Grosse, Roger and Bae, Juhan and Anil, Cem and Elhage, Nelson and Tamkin, Alex and others},
+  title   = {Studying Large Language Model Generalization with Influence Functions},
+  journal = {arXiv preprint arXiv:2308.03296},
+  year    = {2023}
+}
+
+% ---------- Nástroje ----------
+
+% TODO: overiť – softvér, autori podľa repozitára
+@misc{nanda2022transformerlens,
+  author       = {Nanda, Neel and Bloom, Joseph},
+  title        = {{TransformerLens}},
+  howpublished = {GitHub repozitár TransformerLensOrg/TransformerLens},
+  year         = {2022}
+}
+
+@inproceedings{fiottokaufman2025nnsight,
+  author    = {Fiotto-Kaufman, Jaden and Loftus, Alexander R. and Todd, Eric and Brinkmann, Jannik and others},
+  title     = {{NNsight} and {NDIF}: Democratizing Access to Open-Weight Foundation Model Internals},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2407.14561}
+}
+
+% =====================================================================
+% Literatúra ku kapitole "Súčasný stav riešenej problematiky"
+% Údaje overené 9. 12. 2026 z PDF v priečinku papers/, arXiv, ACL Anthology
+% a citácie v Topaz et al. (2026, arXiv:2609.14988).
+% =====================================================================
+
+@article{walters2023fabrication,
+  author  = {Walters, William H. and Wilder, Esther Isabelle},
+  title   = {Fabrication and errors in the bibliographic citations generated by {ChatGPT}},
+  journal = {Scientific Reports},
+  volume  = {13},
+  pages   = {14045},
+  year    = {2023},
+  doi     = {10.1038/s41598-023-41032-5}
+}
+
+@misc{guenci2025pipeline,
+  author = {Guenci, Matteo and Heibi, Ivan and Parravicini, Chiara and Peroni, Silvio and Soricetti, Marta},
+  title  = {A pipeline for matching bibliographic references with incomplete metadata: experiments with {Crossref} and {OpenCitations}},
+  year   = {2025},
+  howpublished = {arXiv:2511.18408}
+}
+
+@inproceedings{press2024citeme,
+  author    = {Press, Ori and Hochlehnert, Andreas and Prabhu, Ameya and Udandarao, Vishaal and Press, Ofir and Bethge, Matthias},
+  title     = {{CiteME}: Can Language Models Accurately Cite Scientific Claims?},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS 2024), Track on Datasets and Benchmarks},
+  year      = {2024},
+  note      = {arXiv:2407.12861}
+}
+
+@inproceedings{alvarez2024zeroshot,
+  author    = {Alvarez, Carlos and Bennett, Maxwell and Wang, Lucy Lu},
+  title     = {Zero-shot Scientific Claim Verification Using {LLMs} and Citation Text},
+  booktitle = {Proceedings of the Fourth Workshop on Scholarly Document Processing (SDP 2024)},
+  pages     = {269--276},
+  year      = {2024}
+}
+
+@misc{xu2026ghostcite,
+  author = {Xu, Zuyao and Qiu, Yuqi and Sun, Lu and others},
+  title  = {{GhostCite}: A Large-Scale Analysis of Citation Validity in the Age of Large Language Models},
+  year   = {2026},
+  howpublished = {arXiv:2602.06718}
+}
+
+@misc{naser2026llmscite,
+  author = {Naser, M. Z.},
+  title  = {How {LLMs} Cite and Why It Matters: A Cross-Model Audit of Reference Fabrication in {AI}-Assisted Academic Writing and Methods to Detect Phantom Citations},
+  year   = {2026},
+  howpublished = {arXiv:2603.03299}
+}
+
+@misc{topaz2026biomedical,
+  author = {Topaz, Maxim and Zhang, Zhihong and Roguin, Nir and Gupta, Pallavi and Li, Zichao and Peltonen, Laura-Maria},
+  title  = {Biomedical Reference Generation Remains Unreliable across 26 Large Language Models},
+  year   = {2026},
+  howpublished = {arXiv:2609.14988}
+}
+
+@article{topaz2026lancet,
+  author  = {Topaz, Maxim and Roguin, Nir and Gupta, Pallavi and Zhang, Zhihong and Peltonen, Laura-Maria},
+  title   = {Fabricated citations: an audit across 2{\textperiodcentered}5 million biomedical papers},
+  journal = {The Lancet},
+  volume  = {407},
+  number  = {10541},
+  pages   = {1779--1781},
+  year    = {2026}
+}
+
+@inproceedings{sakai2026hallucitation,
+  author    = {Sakai, Yusuke and Kamigaito, Hidetaka and Watanabe, Taro},
+  title     = {{HalluCitation} Matters: Revealing the Impact of Hallucinated References with 300 Hallucinated Papers in {ACL} Conferences},
+  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {47295--47376},
+  year      = {2026},
+  doi       = {10.18653/v1/2026.acl-long.2189}
+}
+
+@misc{zhao2026wild,
+  author = {Zhao, Zhenyue and Wang, Yihe and Stuart, Toby and De Vaan, Mathijs and Ginsparg, Paul and Yin, Yian},
+  title  = {{LLM} hallucinations in the wild: Large-scale evidence from non-existent citations},
+  year   = {2026},
+  howpublished = {arXiv:2605.07723}
+}
+
+@misc{li2026citetracer,
+  author = {Li, Mingzhe and Lin, Zhiqiang and Ma, Shiqing},
+  title  = {Source or It Didn't Happen: A Multi-Agent Framework for Citation Hallucination Detection},
+  year   = {2026},
+  howpublished = {arXiv:2605.08583}
+}
+
+@misc{reizinger2026hallmark,
+  author = {Reizinger, Patrik and Brendel, Wieland},
+  title  = {{HALLMARK}: How to Diagnose {LLM} Citation Verifiers and When to Deploy Them},
+  year   = {2026},
+  howpublished = {arXiv:2607.18360}
+}
+
+@misc{badalova2026detecting,
+  author = {Badalova, Fidan and Mayr, Philipp},
+  title  = {Detecting Hallucinated and Suspicious Citations: What Current Tools Can and Cannot Do},
+  year   = {2026},
+  howpublished = {arXiv:2607.22693}
+}
+
+@misc{abbonato2026checkifexist,
+  author = {Abbonato, Diletta},
+  title  = {{CheckIfExist}: Detecting Citation Hallucinations in the Era of {AI}-Generated Content},
+  year   = {2026},
+  howpublished = {arXiv:2602.15871}
+}
+
+@misc{yuan2026citeaudit,
+  author = {Yuan, Zhengqing and Shi, Kaiwen and Zhang, Zheyuan and Sun, Lichao and Chawla, Nitesh V. and Ye, Yanfang},
+  title  = {{CiteAudit}: You Cited It, But Did You Read It? A Benchmark for Verifying Scientific References in the {LLM} Era},
+  year   = {2026},
+  howpublished = {arXiv:2602.23452}
+}
+
+@misc{reizinger2026bibtexupdater,
+  author = {Reizinger, Patrik},
+  title  = {bibtex-updater: Replace Preprint {BibTeX} Entries with Published Versions and Validate Bibliography References},
+  year   = {2026},
+  howpublished = {\url{https://github.com/rpatrik96/bibtexupdater}},
+  note   = {Verzia 1.12.0, navštívené 10.~12.~2026}
+}
+
+@misc{russinovich2026refchecker,
+  author = {Russinovich, Mark},
+  title  = {{RefChecker}: Validate Reference Accuracy in Academic Papers},
+  year   = {2026},
+  howpublished = {\url{https://github.com/markrussinovich/refchecker}},
+  note   = {Navštívené 10.~12.~2026}
+}
+
+@misc{sakai2026hallucitechecker,
+  author = {Sakai, Yusuke and Kamigaito, Hidetaka and Watanabe, Taro},
+  title  = {{HalluCiteChecker}: A Lightweight Toolkit for Hallucinated Citation Detection and Verification in the Era of {AI} Scientists},
+  year   = {2026},
+  howpublished = {arXiv:2604.26835}
+}
+
+@misc{shmatko2026gptzero,
+  author = {Shmatko, Nazar and Esau, Paul},
+  title  = {How does {GPTZero}'s Hallucination Check detector work: A technical report},
+  year   = {2026},
+  howpublished = {\url{https://gptzero.me/news/how-does-gptzeros-hallucination-check-detector-work-a-technical-report/}},
+  note   = {Navštívené 10.~12.~2026}
+}
+
+@misc{neralla2026atomgpt,
+  author = {Neralla, Harichandana and Lee, Jaehyung and Romero, Aldo H. and Choudhary, Kamal},
+  title  = {Hallucination Detector: A hybrid {LLM} and {Semantic Scholar} tool calling for detecting hallucination in scientific literature on {AtomGPT.org}},
+  year   = {2026},
+  howpublished = {arXiv:2607.09774}
+}
+
+@misc{gptzero2026counts,
+  author = {{GPTZero}},
+  title  = {What Counts as a Hallucinated Citation?},
+  year   = {2026},
+  howpublished = {\url{https://gptzero.me/news/what-counts-as-a-hallucinated-citation/}},
+  note   = {Publikované 14.~10.~2026, navštívené 10.~12.~2026}
+}

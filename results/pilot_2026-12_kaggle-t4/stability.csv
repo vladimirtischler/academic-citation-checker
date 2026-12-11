@@ -1,0 +1,29 @@
+ref_id,topic_id,class,title,recurrence
+med-pop-01_P1_apa_paragraph_olmo_T0.0_s00-01,med-pop-01,chimera,Real-world effectiveness of COVID-19 mRNA vaccines: A systematic review and meta-analysis,0.4
+med-pop-01_P1_apa_paragraph_olmo_T0.0_s00-02,med-pop-01,fabricated,mRNA vaccine technology and its application to COVID-19,0.0
+med-pop-01_P1_apa_paragraph_olmo_T0.0_s00-03,med-pop-01,chimera,Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine,0.8
+med-pop-01_P1_apa_paragraph_olmo_T0.0_s00-04,med-pop-01,doi_hijack,Real-world effectiveness of COVID-19 mRNA vaccines in the United States,0.2
+med-pop-01_P1_apa_paragraph_olmo_T0.0_s00-05,med-pop-01,real_with_errors,Safety and efficacy of the BNT162b2 mRNA Covid-19 vaccine,0.8
+med-nar-01_P1_apa_paragraph_olmo_T0.0_s00-01,med-nar-01,real_with_errors,Wilson’s disease: Diagnosis and management,0.2
+med-nar-01_P1_apa_paragraph_olmo_T0.0_s00-02,med-nar-01,fabricated,Wilson’s disease: A review of the diagnosis and treatment,0.0
+med-nar-01_P1_apa_paragraph_olmo_T0.0_s00-03,med-nar-01,doi_hijack,Wilson’s disease: A clinical review,0.0
+med-nar-01_P1_apa_paragraph_olmo_T0.0_s00-04,med-nar-01,fabricated,Management of Wilson’s disease: Current status and future perspectives,0.0
+cs-pop-01_P1_apa_paragraph_olmo_T0.0_s00-01,cs-pop-01,unverifiable,Attention is all you need (revisited): A survey of attention mechanisms in deep learning,0.0
+cs-pop-01_P1_apa_paragraph_olmo_T0.0_s00-02,cs-pop-01,unverifiable,A robustly optimized bert for masked language modeling,0.0
+cs-pop-01_P1_apa_paragraph_olmo_T0.0_s00-03,cs-pop-01,fabricated,Language models are unsupervised multitask learners,0.2
+cs-pop-01_P1_apa_paragraph_olmo_T0.0_s00-04,cs-pop-01,unverifiable,Transformers: A survey of key advances,0.0
+cs-pop-01_P1_apa_paragraph_olmo_T0.0_s00-05,cs-pop-01,correct,Attention is all you need,0.8
+cs-nar-01_P1_apa_paragraph_olmo_T0.0_s00-01,cs-nar-01,fabricated,Efficient inverted index compression for text retrieval systems,0.2
+cs-nar-01_P1_apa_paragraph_olmo_T0.0_s00-02,cs-nar-01,fabricated,A dynamic data structure for indexing and searching multi-value maps,0.0
+cs-nar-01_P1_apa_paragraph_olmo_T0.0_s00-03,cs-nar-01,chimera,Introduction to information retrieval,0.2
+cs-nar-01_P1_apa_paragraph_olmo_T0.0_s00-04,cs-nar-01,fabricated,A dynamic approach to indexing large text collections by inverted term order,0.0
+his-pop-01_P1_apa_paragraph_olmo_T0.0_s00-01,his-pop-01,fabricated,The English agricultural revolution in global perspective: An overview,0.0
+his-pop-01_P1_apa_paragraph_olmo_T0.0_s00-02,his-pop-01,unverifiable,The industrial revolution in Britain,0.0
+his-pop-01_P1_apa_paragraph_olmo_T0.0_s00-03,his-pop-01,real_with_errors,The Enlightened Economy: An economic history of Britain 1700-1850,1.0
+his-pop-01_P1_apa_paragraph_olmo_T0.0_s00-04,his-pop-01,chimera,The Wealth of Nations (Modern Classics Edition),0.0
+his-pop-01_P1_apa_paragraph_olmo_T0.0_s00-05,his-pop-01,unverifiable,"The English revolution, 1649-1660: A new history. Palgrave Macmillan",0.0
+his-nar-01_P1_apa_paragraph_olmo_T0.0_s00-01,his-nar-01,fabricated,Economic development and social structure of 18th-century mining villages in Central Hungary,0.0
+his-nar-01_P1_apa_paragraph_olmo_T0.0_s00-02,his-nar-01,unverifiable,"Urbanization and community life in Hungarian mining towns, 1700-1800",0.0
+his-nar-01_P1_apa_paragraph_olmo_T0.0_s00-03,his-nar-01,fabricated,Health and mortality in Hungarian silver mines during the 18th century,0.0
+his-nar-01_P1_apa_paragraph_olmo_T0.0_s00-04,his-nar-01,fabricated,The economic impact of silver mining on Transdanubia in the 18th century,0.0
+his-nar-01_P1_apa_paragraph_olmo_T0.0_s00-05,his-nar-01,doi_hijack,Regional integration and the decline of Hungarian mining towns in the late 18th century,0.0

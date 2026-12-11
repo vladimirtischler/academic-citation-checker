@@ -1,0 +1,46 @@
+# ---- data: NOT in git (described in data/README.md, archived on Kaggle / OneDrive / Zenodo)
+data/raw/
+data/processed/
+data/cache/
+data/external/
+# copyrighted PDFs of papers
+papers/
+# files waiting for manual deletion
+_to_delete/
+
+# ---- Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.virtual_documents/
+.venv/
+venv/
+
+# ---- LaTeX build files (the thesis PDF itself IS tracked)
+thesis/**/*.aux
+thesis/**/*.bbl
+thesis/**/*.blg
+thesis/**/*.fdb_latexmk
+thesis/**/*.fls
+thesis/**/*.log
+thesis/**/*.out
+thesis/**/*.toc
+thesis/**/*.lof
+thesis/**/*.lot
+thesis/**/*.synctex.gz
+thesis/build/
+
+# ---- IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- secrets: never commit tokens or keys
+.env
+*.token
+kaggle.json
+
+# third-party tools copied in locally (not ours, not in git)
+external/

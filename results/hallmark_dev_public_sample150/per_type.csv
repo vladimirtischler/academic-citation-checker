@@ -1,0 +1,15 @@
+hallucination_type,n,own,bibtex_updater,citetracer
+arxiv_version_mismatch,5,1.0,1.0,1.0
+chimeric_title,11,1.0,1.0,1.0
+fabricated_doi,6,1.0,1.0,1.0
+future_date,3,1.0,1.0,1.0
+hybrid_fabrication,5,1.0,1.0,1.0
+merged_citation,5,1.0,1.0,1.0
+near_miss_title,7,1.0,1.0,1.0
+nonexistent_venue,2,1.0,1.0,1.0
+partial_author_list,7,1.0,1.0,1.0
+placeholder_authors,4,1.0,1.0,1.0
+plausible_fabrication,12,1.0,1.0,1.0
+preprint_as_published,5,1.0,1.0,1.0
+swapped_authors,7,1.0,1.0,1.0
+wrong_venue,4,1.0,1.0,1.0

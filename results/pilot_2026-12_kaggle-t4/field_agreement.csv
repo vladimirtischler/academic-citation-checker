@@ -1,0 +1,19 @@
+pair,field,found_by_both,wrong_by_a,wrong_by_b,wrong_by_both,kappa
+own vs. bibtex_updater,authors,5,0,0,0,1.0
+own vs. bibtex_updater,title,5,0,0,0,1.0
+own vs. bibtex_updater,venue,5,1,0,0,0.0
+own vs. bibtex_updater,year,5,0,0,0,1.0
+own vs. bibtex_updater,doi,5,1,0,0,0.0
+own vs. bibtex_updater,volume/issue/pages,5,3,0,0,0.0
+own vs. citetracer,authors,11,2,11,2,0.0
+own vs. citetracer,title,11,0,0,0,1.0
+own vs. citetracer,venue,11,1,3,0,-0.15789473684210548
+own vs. citetracer,year,11,0,0,0,1.0
+own vs. citetracer,doi,11,1,1,1,1.0
+own vs. citetracer,volume/issue/pages,11,4,4,3,0.6071428571428573
+bibtex_updater vs. citetracer,authors,5,1,5,1,0.0
+bibtex_updater vs. citetracer,title,5,0,0,0,1.0
+bibtex_updater vs. citetracer,venue,5,0,0,0,1.0
+bibtex_updater vs. citetracer,year,5,0,0,0,1.0
+bibtex_updater vs. citetracer,doi,5,0,0,0,1.0
+bibtex_updater vs. citetracer,volume/issue/pages,5,0,4,0,0.0

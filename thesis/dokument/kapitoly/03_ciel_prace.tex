@@ -1,0 +1,34 @@
+\chapter{Cieľ práce}
+\label{chap:ciel}
+
+\section{Zameranie práce}
+\label{sec:zameranie}
+
+Pôvodným zámerom bolo vytvoriť nástroj, ktorý rozhodne, či je referencia
+vygenerovaná jazykovým modelom skutočná alebo vymyslená. Počas štúdia literatúry
+sa však ukázalo, že takýchto nástrojov dnes existuje viacero a niektoré už
+označujú aj konkrétne chybné polia. Patria sem napríklad
+CiteTracer~\citep{li2026citetracer}, bibtex-updater~\citep{reizinger2026bibtexupdater},
+CheckIfExist~\citep{abbonato2026checkifexist}, RefChecker~\citep{russinovich2026refchecker},
+HalluCiteChecker~\citep{sakai2026hallucitechecker}, komerčný Hallucination Check
+spoločnosti GPTZero~\citep{shmatko2026gptzero} či kontrola referencií na portáli
+AtomGPT~\citep{neralla2026atomgpt} (prehľad v tabuľke~\ref{tab:nastroje}).
+Na ich porovnanie vznikli aj benchmarky CiteAudit~\citep{yuan2026citeaudit}
+a HALLMARK~\citep{reizinger2026hallmark}.
+Ďalší klasifikátor typu \uv{skutočná/vymyslená} by preto priniesol len malý prínos.
+
+Práca sa preto zameriava na inú otázku: \emph{prečo} model vygeneruje práve
+konkrétnu chybnú hodnotu v konkrétnom poli, napríklad práve tohto autora, tento rok
+alebo toto DOI. Existujúce nástroje v nej neslúžia ako cieľ, ale ako
+\emph{hodnotitelia}. Spolu s vlastným overením voči bibliografickým databázam
+označia, ktoré referencie a ktoré polia sú chybné, a ručná kontrola vzorky
+určí, ktorému označeniu možno veriť. Na takto overených chybách sa potom
+uplatnia analytické metódy, ktoré hľadajú príčinu:
+\begin{itemize}
+  \item porovnanie každého poľa s najbližšou skutočnou prácou,
+  \item stabilita hodnoty poľa pri opakovanom generovaní,
+  \item pravdepodobnosti tokenov a alternatívy, ktoré model zvažoval,
+  \item súvislosť s popularitou témy a citovanej práce (dlhý chvost),
+  \item kontrafaktuálne zmeny promptu,
+  \item mechanistická analýza na modeli s otvorenými váhami a tréningovými dátami.
+\end{itemize}

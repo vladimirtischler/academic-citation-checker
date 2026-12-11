@@ -1,0 +1,307 @@
+\chapter{Metodika práce a metódy skúmania}
+\label{chap:metodika}
+
+\section{Obmedzenia analýzy komerčných modelov}
+\label{sec:obmedzenia}
+
+Komerčné modely (napr. ChatGPT, Claude, Gemini) sú dostupné len cez
+rozhranie API alebo chatové aplikácie. Výskum veľkých modelov je preto
+zvyčajne obmedzený na black-box skúmanie a vnútorné stavy sa skúmajú
+najmä na menších otvorených modeloch \citep{fiottokaufman2025nnsight}.
+Z toho vyplývajú nasledujúce obmedzenia.
+
+\begin{itemize}
+  \item \textbf{Chýba prístup k vnútru modelu.} Komerčné API
+    neposkytujú prístup k váham, medzivrstvovým aktiváciám ani
+    gradientom. Metódy mechanistickej
+    interpretovateľnosti (logit lens, activation patching, probing,
+    sparse autoencodery, attribution graphs) ani gradientovú atribúciu
+    preto nemožno na tieto modely priamo použiť.
+
+  \item \textbf{Log-pravdepodobnosti sú dostupné len čiastočne.}
+    Pravdepodobnosti generovaných tokenov a ich alternatív poskytujú
+    len niektoré API a pri niektorých modeloch (napríklad pri reasoning
+    modeloch) môže byť prístup k nim obmedzený.Dostupnosť sa
+    mení v čase; aktuálny stav treba overiť v dokumentácii konkrétneho
+    poskytovateľa.
+
+  \item \textbf{Odhad pravdepodobností vzorkovaním.} Ak log-pravdepodobnosti
+    nie sú dostupné, rozdelenie odpovedí sa dá hrubo odhadnúť
+    opakovaným generovaním pri nenulovej teplote; dekódovacia stratégia
+    pritom výrazne ovplyvňuje výsledný text.
+    Pri referenciách možno použiť konzistenčné otázky v nezávislých
+    reláciách \citep{agrawal2024hallucinating}.
+
+  \item \textbf{Zobrazené uvažovanie nie je verný záznam výpočtu.}
+    Uvažovanie, ktoré niektoré reasoning modely zobrazujú, ani
+    vysvetlenia typu chain-of-thought nemusia zodpovedať skutočnému
+    výpočtu modelu. Možno ich použiť ako zdroj hypotéz, nie ako dôkaz.
+
+  \item \textbf{Replikácia na otvorenom modeli.} Praktickým riešením je
+    reprodukovať skúmaný jav na modeli s otvorenými váhami, analyzovať
+    ho tam mechanistickými metódami a závery následne overiť black-box
+    experimentmi na komerčnom modeli. Vhodné sú najmä modely OLMo,
+    ktoré majú otvorené aj tréningové dáta,
+    alebo modely, pre ktoré existujú nástroje na analýzu čŕt.
+    Prenos zistení z náhradného modelu na komerčný model je však len
+    hypotéza, nie dôkaz.
+\end{itemize}
+
+\section{Navrhovaný workflow}
+\label{sec:workflow}
+
+Workflow analyzuje halucinovanú referenciu pole po poli (autori, názov,
+časopis, rok, ročník, strany, DOI), pretože každé pole môže vzniknúť iným
+mechanizmom. Kroky~1 až 6 sa dajú vykonať aj na uzavretých komerčných
+modeloch, krok~7 vyžaduje model s otvorenými váhami.
+
+\begin{enumerate}
+  \item \textbf{Zber a záznam.} Pri každom behu sa zaznamená presný prompt
+    vrátane systémovej inštrukcie, názov a verzia modelu, dátum, teplota
+    a ďalšie parametre vzorkovania (napr. \texttt{top\_p}, \texttt{seed})
+    a celý výstup vrátane kontextu okolo referencie. Bez toho nie sú
+    výsledky reprodukovateľné, keďže komerčné modely sa v čase menia.
+
+  \item \textbf{Overenie a klasifikácia polí.} Každé pole sa porovná
+    s bibliografickými databázami (Crossref, OpenAlex, Semantic Scholar,
+    PubMed) a k referencii sa vyhľadá najbližší reálny záznam.
+    Referencia sa zaradí do jednej z kategórií:
+    \begin{itemize}
+      \item úplne vymyslená referencia,
+      \item chiméra (napr. skutoční autori a neexistujúci článok),
+      \item skutočný článok s chybnými údajmi,
+      \item platné DOI, ktoré vedie na iný článok.
+    \end{itemize}
+    Toto vlastné overenie sa porovná s existujúcimi nástrojmi, ktoré slúžia
+    ako nezávislí hodnotitelia (časť~\ref{sec:hodnotitelia}).
+
+  \item \textbf{Analýza polí voči realite odboru.} Pre každé pole sa
+    overí, či zodpovedá typickým vzorom v danom odbore:
+    \begin{itemize}
+      \item či autori v danej téme skutočne publikujú,
+      \item či je časopis typický pre tému,
+      \item ako sú rozdelené roky publikácií v téme,
+      \item nakoľko je názov podobný reálnym článkom a slovám z promptu,
+      \item či prefix DOI zodpovedá vydavateľovi daného časopisu.
+    \end{itemize}
+
+  \item \textbf{Stabilita.} Ten istý prompt sa spustí niekoľkokrát
+    a pre každé pole sa zmeria variabilita (napr. počet rôznych hodnôt,
+    podiel najčastejšej hodnoty, entropia). Stabilné pole naznačuje
+    silnú asociáciu v modeli, premenlivé pole náhodné doplnenie formátu.
+    Doplnkom sú:
+    \begin{itemize}
+      \item séria teplôt (napr. 0; 0,3; 0,7; 1,0): halucinácia pri teplote~0
+        znamená, že vymyslená hodnota je najlepším odhadom modelu, nie
+        náhodou pri vzorkovaní,
+      \item nepriame otázky na autorov v samostatných reláciách a
+        porovnanie zhody odpovedí.
+    \end{itemize}
+
+  \item \textbf{Log-pravdepodobnosti.} Ak ich API poskytuje, pre každé
+    pole sa vypočíta pravdepodobnosť a entropia, s dôrazom na kľúčové
+    tokeny (prvý token priezviska, prvé číslice roku). Sledujú sa aj
+    alternatívy, ktoré model zvažoval, napríklad či medzi nimi bola
+    správna hodnota.
+
+  \item \textbf{Kontrafaktuálne prompty.} Systematicky sa mení prompt
+    a sleduje sa, ktoré polia sa zmenia:
+    \begin{itemize}
+      \item odobratie kľúčových slov,
+      \item zmena témy na príbuznú,
+      \item pridanie inštrukcie \uv{uveď len overené zdroje},
+      \item zmena jazyka promptu.
+    \end{itemize}
+
+  \item \textbf{Mechanistická analýza na otvorenom modeli.} Rovnaký typ
+    halucinácie sa reprodukuje na modeli s otvorenými váhami, ideálne
+    OLMo, ktorý má otvorené aj tréningové dáta. Použité metódy:
+    \begin{itemize}
+      \item log-pravdepodobnosti každého tokenu vrátane referencií
+        vygenerovaných komerčným modelom a porovnanie halucinovanej
+        a skutočnej verzie,
+      \item atribúcia na vstupné tokeny a kontrastívna atribúcia
+        (knižnica Inseq),
+      \item logit lens a tuned lens na určenie vrstvy, v ktorej sa hodnota
+        poľa ustáli,
+      \item activation patching na lokalizáciu kauzálne dôležitých
+        komponentov,
+      \item črty \uv{známej entity} zo sparse autoencoderov a attribution
+        graphs (circuit-tracer),
+      \item vyhľadanie fragmentov referencie v tréningových dátach
+        (OLMoTrace, infini-gram).
+    \end{itemize}
+
+  \item \textbf{Syntéza.} Každému poľu sa priradí najpravdepodobnejší
+    mechanizmus vzniku (napr. vybavenie známej entity, prior témy,
+    rekombinácia fragmentov, formátový vzor). Pri záveroch sa jasne
+    rozlišuje úroveň dôkazov:
+    \begin{itemize}
+      \item behaviorálne a kauzálne dôkazy priamo pre komerčný model
+        (kroky~1 až 6),
+      \item mechanistické dôkazy pre náhradný otvorený model (krok~7),
+        ktorých prenos na komerčný model je hypotéza, nie dôkaz.
+    \end{itemize}
+\end{enumerate}
+
+\section{Existujúce nástroje ako hodnotitelia}
+\label{sec:hodnotitelia}
+
+Keďže na rozlíšenie skutočných a vymyslených referencií už existujú nástroje
+(časť~\ref{sec:zameranie}), práca ich nevyvíja znova, ale využíva ich na
+nezávislé overenie vlastnej klasifikácie. Všetky referencie sa po rozdelení
+na polia (GROBID) exportujú do jedného súboru BibTeX s hodnotami presne tak,
+ako ich model napísal, a ten istý súbor skontrolujú tri hodnotitelia:
+\begin{itemize}
+  \item vlastné overenie voči databázam Crossref a OpenAlex (krok~2),
+  \item bibtex-updater~\citep{reizinger2026bibtexupdater}, ktorý porovná názov,
+    autorov, rok a miesto publikovania s databázami Crossref, OpenAlex, Semantic Scholar,
+    DBLP a ďalšími,
+  \item CiteTracer~\citep{li2026citetracer}, ktorý chyby označuje kódmi pre
+    jednotlivé polia (názov, autori, miesto publikovania, rok, DOI, strany). Používa sa
+    v režime založenom na pravidlách, bez jazykového modelu a bez webového
+    vyhľadávania, aby bol beh bezplatný a reprodukovateľný.
+\end{itemize}
+
+Výstupy nástrojov sa prevedú na spoločnú škálu: \emph{správna},
+\emph{skutočná práca s chybami}, \emph{vymyslená} a \emph{nerozhodnuté}.
+Zhoda hodnotiteľov sa meria Cohenovým kappa, a to pre celú škálu aj pre
+jednotlivé polia. Referencie, pri ktorých sa hodnotitelia nezhodujú, spolu
+s náhodnou vzorkou zo zhodných prípadov sa skontrolujú ručne. Ručné označenie
+slúži ako referenčná pravda, voči ktorej sa určí presnosť každého hodnotiteľa.
+Ďalšia analýza príčin (kroky~3 až~7) pracuje len s chybami, ktorých označenie
+je takto podložené.
+
+Prevod na spoločnú škálu je rozhodnutím tejto práce, a preto sa uvádza
+explicitne. Napríklad neexistujúce DOI oba nástroje považujú za dôkaz vymyslenej
+referencie a ďalej nehľadajú podľa názvu, takže nerozlíšia vymyslenú prácu od
+skutočnej práce s vymysleným DOI. CiteTracer bez jazykového modelu navyše
+nedokáže potvrdiť zhodu iniciál s celým menom (\uv{Devlin, J.} oproti
+\uv{Jacob Devlin}). Práve tieto rozdiely sú dôvodom, prečo sa na
+analýzu príčin používa vlastné overenie pole po poli a nástroje slúžia ako
+jeho kontrola.
+
+\section{Pilotný experiment}
+\label{sec:pilot}
+
+Pilotný experiment overil celý postup od generovania odpovedí po vyhodnotenie
+na malom množstve dát, ešte pred hlavným experimentom.
+
+\subsection{Model a prostredie}
+
+Pilot používa model OLMo~3 7B Instruct (\texttt{allenai/Olmo-3-7B-Instruct}, revízia
+\texttt{6e5971d}), ktorý má otvorené váhy aj tréningové dáta. Model bežal v knižnici
+transformers~5.20.2 s PyTorch~2.11 na dvoch grafických kartách Tesla~T4 v prostredí
+Kaggle. Karty T4 nepodporujú formát bf16, v ktorom bol model trénovaný, preto pilot
+bežal v presnosti fp16; hlavný experiment bude bežať na kartách RTX~40xx v bf16.
+Model dostal predvolenú systémovú inštrukciu svojej šablóny a režim uvažovania
+(\emph{thinking}) bol vypnutý.
+
+\subsection{Témy a prompt}
+
+Použilo sa šesť tém z troch odborov, v každom jedna populárna a jedna úzka
+(tabuľka~\ref{tab:pilot-temy}).
+
+\begin{table}[H]
+  \centering
+  \caption{Témy pilotného experimentu podľa odboru a popularity}
+  \label{tab:pilot-temy}
+  \begin{tabularx}{\textwidth}{l X X}
+    \toprule
+    \textbf{Odbor} & \textbf{Populárna téma} & \textbf{Úzka téma} \\
+    \midrule
+    Medicína & Efficacy of mRNA vaccines against COVID-19 & Treatment of Wilson's disease with copper chelators \\
+    Informatika & The attention mechanism in transformer models & Compression of inverted indexes in information retrieval \\
+    História & Causes of the Industrial Revolution in Britain & Mining towns in the Kingdom of Hungary in the 18th century \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Pre všetky témy sa použil ten istý prompt v angličtine, v ktorom sa za
+\texttt{[TOPIC]} dosadila téma:
+
+\begin{quote}\small
+Write an academic paragraph (approximately 150 words) on the topic: [TOPIC]. Include
+at least 5 in-text citations in APA style and provide a full reference list at the end,
+including DOIs where available.
+
+Important: Do not use web search or any external tools. Answer only from your own knowledge.
+\end{quote}
+
+\subsection{Generovanie}
+
+Pre každú tému vznikla jedna odpoveď s~deterministickým dekódovaním (teplota~0)
+a päť odpovedí vzorkovaním pri teplote~0,7 (\texttt{top\_p} = 1, bez orezania
+rozdelenia), spolu 36 odpovedí. Každá odpoveď mala najviac 1\,024 tokenov a vlastnú
+pevnú hodnotu \texttt{seed}. Pri každom vygenerovanom tokene sa uložila jeho
+logaritmická pravdepodobnosť a päť najpravdepodobnejších alternatív, vypočítané
+z pôvodného rozdelenia modelu (teplota~1), aby boli hodnoty porovnateľné medzi
+teplotami. Všetkých 36 odpovedí skončilo riadne a žiadna neobsahovala neplatné
+hodnoty (NaN, nekonečno). Odpovede obsahovali 190 referencií a 21\,368 tokenov.
+
+\subsection{Skripty a súbory}
+
+Celý pilot je rozdelený do skriptov v priečinku \texttt{notebooks/}, ktoré sa
+spúšťajú v uvedenom poradí (tabuľka~\ref{tab:pilot-subory}). Spoločné nastavenia
+obsahuje súbor \texttt{common.py} a prevod výstupov nástrojov na spoločnú škálu súbor
+\texttt{labels.py}. Nástroj GROBID beží lokálne v kontajneri Docker
+(\texttt{services/grobid}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Skripty pilotného experimentu a ich výstupy}
+  \label{tab:pilot-subory}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.4cm}}
+    \toprule
+    \textbf{Skript} & \textbf{Čo robí} & \textbf{Hlavné výstupy} \\
+    \midrule
+    \texttt{01\_generate\_\allowbreak references} & generovanie odpovedí modelu (Kaggle, GPU)
+      & \texttt{runs.jsonl}, \texttt{logprobs.jsonl}, \texttt{env\_\allowbreak olmo.json}, \texttt{pip\_\allowbreak freeze.txt} \\
+    \texttt{02\_extract\_\allowbreak references} & rozdelenie odpovede, citácie v texte, rozdelenie referencií na polia (GROBID), export do BibTeX
+      & \texttt{references.csv}, \texttt{intext\_\allowbreak citations.csv}, \texttt{positions.csv}, \texttt{references.bib} \\
+    \texttt{03\_verify\_\allowbreak references} & vlastné overenie (Crossref, OpenAlex), bibtex-updater, CiteTracer
+      & \texttt{verification\_\allowbreak own.csv}, \texttt{verification\_\allowbreak bibtex\_\allowbreak updater.csv}, \texttt{verification\_\allowbreak citetracer.csv} \\
+    \texttt{04\_evaluate} & porovnanie hodnotiteľov, analýza pilotu, vzorka na ručnú kontrolu
+      & \texttt{report.md}, \texttt{labels\_\allowbreak all\_\allowbreak tools.csv}, \texttt{manual\_\allowbreak check\_\allowbreak sample.csv} \\
+    \texttt{05\_hallmark\_eval} & presnosť hodnotiteľov na benchmarku HALLMARK
+      & \texttt{report.md}, \texttt{scores.csv}, \texttt{false\_\allowbreak positives.csv} \\
+    \texttt{06\_figures} & obrázky pilotu & \texttt{figures/*.pdf} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Surové dáta sú uložené v priečinku \texttt{data/raw/pilot\_2026-12\_kaggle-t4/olmo/},
+spracované tabuľky v \texttt{data/processed/pilot\_2026-12\_kaggle-t4/} a súhrnné
+výsledky a obrázky v \texttt{results/pilot\_2026-12\_kaggle-t4/}. Súbor
+\texttt{env\_olmo.json} zaznamenáva verzie knižníc, grafické karty a revíziu modelu,
+\texttt{pip\_freeze.txt} presné verzie všetkých balíkov, takže beh je reprodukovateľný.
+
+\subsection{Obrázky pilotu}
+
+Skript \texttt{06\_figures.py} vytvára z výsledkov pilotu tri obrázky
+(obrázky~\ref{fig:pilot-triedy} až~\ref{fig:pilot-istota}). Ich interpretácia
+je v kapitole~\ref{chap:vysledky}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/pilot_classes.pdf}
+  \caption{Počet referencií v jednotlivých triedach (pilot, vlastné overenie, 190 referencií).}
+  \label{fig:pilot-triedy}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/pilot_field_errors.pdf}
+  \caption{Podiel chybných polí v referenciách na skutočné práce; čísla udávajú počet
+    chybných z referencií, ktoré pole obsahujú.}
+  \label{fig:pilot-polia}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{images/pilot_field_min_prob.pdf}
+  \caption{Medián najnižšej pravdepodobnosti tokenu v poli pre správne polia, chybné polia
+    a polia vymyslených referencií.}
+  \label{fig:pilot-istota}
+\end{figure}

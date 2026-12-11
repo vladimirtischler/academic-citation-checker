@@ -1,0 +1,15 @@
+Large language models are increasingly used for academic writing, but they generate
+bibliographic references that look plausible although they do not exist or contain
+wrong details. Existing tools can decide whether a reference is real, but little is
+known about why a model generates a particular wrong value. The aim of this thesis
+is to analyse hallucinated references field by field (authors, title, venue, year,
+volume, pages, DOI) and to look for the causes of wrong values in open-source
+language models, whose internal workings and training data can be examined. The
+thesis will design a pipeline that extracts references and in-text citations from
+the model output, splits the references into fields and verifies each field against
+bibliographic databases. The verification results will be linked with an analysis of
+the model's behaviour: token probabilities, stability across repeated generations,
+counterfactual changes of the prompt and methods of mechanistic interpretability.
+Existing citation verification tools will serve as independent evaluators, and their
+accuracy will be measured on a public benchmark. The thesis thus aims to show which
+parts of a reference models invent and why.

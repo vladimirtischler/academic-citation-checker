@@ -1,0 +1,18 @@
+# Python packages for the pipeline in notebooks/ (02–06).
+#   pip freeze > requirements.lock.txt
+pandas>=2.2
+numpy>=1.26
+requests>=2.31
+rapidfuzz>=3.6
+matplotlib>=3.8
+jupyterlab>=4.0
+# notebooks in git: clean diffs, paired .py copies
+pysbd>=0.3
+# 03_verify_references: external checker (needs the old bibtexparser 1.x)
+bibtex-updater>=1.12
+bibtexparser<2
+jupytext>=1.16
+nbstripout>=0.7
+
+# Generation (notebooks/01_generate_references) runs on Kaggle / a GPU machine and needs:
+#   torch, transformers>=4.57, accelerate   (exact versions: data/raw/<experiment>/<model>/pip_freeze.txt)

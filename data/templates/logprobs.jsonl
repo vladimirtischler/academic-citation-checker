@@ -1,0 +1,2 @@
+{"run_id": "R000001", "ref_id": "R000001-02", "ref_field": "year", "token_idx": 187, "token": "201", "logprob": -0.02, "top_alternatives": [{"token": "201", "logprob": -0.02}, {"token": "202", "logprob": -4.1}], "is_field_first_token": true}
+{"run_id": "R000001", "ref_id": "R000001-02", "ref_field": "year", "token_idx": 188, "token": "8", "logprob": -0.69, "top_alternatives": [{"token": "8", "logprob": -0.69}, {"token": "9", "logprob": -0.72}], "is_field_first_token": false}

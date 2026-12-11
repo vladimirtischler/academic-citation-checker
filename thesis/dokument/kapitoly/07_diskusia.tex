@@ -1,0 +1,53 @@
+\chapter{Interpretácia výsledkov a diskusia}
+\label{chap:diskusia}
+
+\section{Čo model pri vymýšľaní referencií robí}
+
+Pilot naznačuje, že model nevymýšľa referencie náhodne, ale podľa toho, čo si pamätá.
+Pri známych prácach si pamätá \emph{kto} a \emph{čo} -- autorov a názov --, no nie
+\emph{kde} a \emph{kedy}: miesto publikovania, rok, číslo a najmä DOI. DOI je takmer vždy
+nesprávne a v 28 prípadoch vedie na inú existujúcu prácu. To zodpovedá predstave, že model
+dopĺňa formálny vzor, nie konkrétny záznam; či DOI zodpovedá vzoru vydavateľa daného
+časopisu alebo zborníka, ešte treba overiť.
+Vyšší podiel vymyslených referencií pri úzkych témach podporuje hypotézu dlhého chvosta:
+o~málo citovaných prácach má model v tréningových dátach málo dôkazov.
+
+Dva signály z výstupu modelu rozlišujú vymyslené a skutočné referencie bez prístupu
+k databázam. Vymyslené polia model generuje s nízkou pravdepodobnosťou tokenov
+a vymyslené referencie sa pri opakovanom generovaní takmer nikdy nezopakujú, kým
+skutočné áno. Pravdepodobnosť je pritom užitočná najmä tam, kde model hodnotu
+skutočne vymýšľa; pole, ktoré len prepisuje z vlastného textu (rok v zozname
+literatúry), má vysokú istotu aj vtedy, keď je chybné. Analýzu treba preto robiť
+v mieste, kde hodnota vzniká prvýkrát.
+
+\section{Spoľahlivosť hodnotiteľov}
+
+Hodnotitelia sa zhodujú v tom, ktoré referencie sú vymyslené, no líšia sa v tom, ako
+posudzujú skutočnú prácu s chybným poľom. Výsledky závisia od definície halucinácie
+a od toho, ako sa výstupy nástrojov prevedú na spoločnú škálu; tento prevod je rozhodnutím
+tejto práce, a preto je uvedený explicitne v metodike. Oba externé nástroje pri
+neexistujúcom DOI končia, takže na otázku \uv{prečo} -- ktoré pole je chybné a ako
+vzniklo -- sú menej vhodné ako vlastné overenie pole po poli, ktoré pokračuje
+vyhľadávaním podľa názvu. CiteTracer bez jazykového modelu je na skratky periodík
+a tvary mien príliš prísny; jeho výsledky preto predstavujú dolnú hranicu jeho
+schopností.
+
+Benchmark HALLMARK ukázal, že vlastné overenie odhalí halucinácie všetkých typov.
+Jeho slabinou sú falošné poplachy pri správnych záznamoch, ktoré odhalili dve
+konkrétne chyby: chýbajúce rozpoznanie skratiek periodík a nesprávne spracovanie mien
+v tvare \uv{priezvisko, meno}. Obe sú opravené. Keďže sa úpravy robili na základe
+časti \texttt{dev\_public}, výslednú presnosť treba zmerať na časti \texttt{test\_public},
+na ktorej sa nič neladilo.
+
+\section{Obmedzenia}
+
+\begin{itemize}
+  \item Pilot je malý: 36 odpovedí jedného modelu, generovaných v presnosti fp16.
+  \item Označenia sú automatické a závisia od heuristických váh a prahov (napríklad
+    0,65 pre názov, 0,25 pre autorov a 0,10 pre rok); ručná kontrola vzorky ešte prebieha.
+  \item Knihy a historická literatúra v databázach Crossref a OpenAlex často chýbajú,
+    preto ich nemožno spoľahlivo overiť.
+  \item HALLMARK obsahuje len práce zo strojového učenia, kým pilot zahŕňa aj medicínu
+    a históriu.
+  \item Zistenia z otvoreného modelu sa nemusia priamo prenášať na komerčné modely.
+\end{itemize}

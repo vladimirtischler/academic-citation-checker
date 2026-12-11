@@ -1,0 +1,520 @@
+\chapter{Súčasný stav riešenej problematiky}
+\label{chap:sucasny_stav}
+
+Táto kapitola opisuje doterajší výskum vymyslených a chybných bibliografických
+referencií, ktoré generujú veľké jazykové modely. Najprv zhŕňa, ako často modely
+referencie vymýšľajú a ako sa takéto referencie dostávajú do publikovanej
+literatúry. Potom opisuje typológie chýb, nástroje na automatické overovanie
+referencií a príbuznú úlohu overovania, či citovaná práca podporuje tvrdenie.
+Nasleduje prehľad metód, ktorými možno skúmať, prečo model vygeneroval konkrétny
+výstup.
+
+\section{Vymyslené referencie vo výstupoch jazykových modelov}
+\label{sec:vymyslene_referencie}
+
+Jazykový model negeneruje referencie vyhľadávaním v databáze, ale predpovedaním
+nasledujúceho tokenu podľa pravdepodobností naučených počas tréningu. Nemá preto
+mechanizmus, ktorý by spoľahlivo odlíšil existujúcu prácu od vierohodne znejúcej
+kombinácie autorov, názvu a časopisu. Výsledkom sú referencie, ktoré formou
+zodpovedajú citačnej norme, no neodkazujú na existujúcu prácu. V literatúre sa
+označujú ako halucinované alebo vymyslené (\emph{fabricated}) citácie.
+
+Jednou z prvých systematických štúdií je práca \citet{walters2023fabrication}.
+Autori nechali modely GPT-3.5 a GPT-4 napísať krátke odborné texty na 42
+multidisciplinárnych tém a každú uvedenú referenciu overili v bibliografických
+databázach. Rozlíšili dve kategórie chýb: vymyslené referencie, ktoré neexistujú,
+a skutočné referencie s vecnými chybami, napríklad v menách autorov, názve, roku
+alebo stranách. Pri modeli GPT-3.5 bolo vymyslených 55\,\% referencií, pri GPT-4
+18\,\%; spomedzi skutočných referencií obsahovalo chyby 43\,\%, resp.\ 24\,\%.
+Novší model sa teda výrazne zlepšil, problém však neodstránil.
+
+Neskoršie štúdie rozšírili porovnanie na väčší počet modelov a odborov.
+\citet{xu2026ghostcite} v analýze GhostCite vyhodnotili 13 modelov v 40 oblastiach
+informatiky (spolu 375\,440 vygenerovaných citácií) a zistili, že citácie vymýšľajú
+všetky testované modely, pričom podiel sa pohyboval od približne 14\,\% do 95\,\%
+podľa modelu. \citet{naser2026llmscite} analyzoval 69\,557 citácií od desiatich
+komerčných modelov v štyroch odboroch a zistil, že žiadny model negeneruje citácie
+spontánne, ak o ne nie je požiadaný; vymýšľanie referencií je teda viazané na
+zadanie, ktoré si citácie vyžaduje. V biomedicíne \citet{topaz2026biomedical}
+požiadali 26 modelov o doplnenie chýbajúcej referencie k 69 pasážam z odborných
+textov. Vymyslených bolo 55\,\% odpovedí a len 15\,\% bolo správnych vo všetkých
+hodnotených poliach (časopis, rok a autori); ani najlepší model nebol úplne správny
+vo viac ako 55\,\% prípadov. Autori zdôrazňujú, že aj model, ktorý identifikuje
+skutočnú prácu, môže uviesť jej chybné metadáta.
+
+Iný prístup zvolili \citet{agrawal2024hallucinating}, ktorí skúmali, či modely
+\uv{vedia}, že referenciu vymýšľajú. Model sa v nezávislých reláciách opakovane
+pýtali na údaje o vygenerovanej referencii, napríklad na jej autorov, a nekonzistentné
+odpovede považovali za signál, že referencia je vymyslená. Táto myšlienka, že
+informácia o spoľahlivosti referencie je čiastočne prítomná v správaní samotného
+modelu, motivuje aj analýzu jeho vnútorných signálov, napríklad pravdepodobností
+generovaných tokenov.
+
+\section{Vymyslené referencie v publikovanej literatúre}
+\label{sec:publikovana_literatura}
+
+Vymyslené referencie sa nevyskytujú len v experimentálnych výstupoch modelov, ale
+prenikajú aj do publikovaných prác. \citet{sakai2026hallucitation} analyzovali všetky
+práce z konferencií ACL, NAACL a EMNLP z rokov 2024 a 2025 a našli takmer 300 prác
+s aspoň jednou neexistujúcou referenciou, väčšinou z roku 2025; viac ako 100 z nich
+bolo prijatých do hlavnej konferencie alebo do Findings EMNLP 2025. Audit
+spoločnosti GPTZero našiel medzi 4\,841 prijatými prácami konferencie NeurIPS 2025
+53 prác s vymyslenými citáciami, ktoré prešli recenzným konaním
+\citep{reizinger2026hallmark}.
+
+V biomedicíne \citet{topaz2026lancet} overili 97,1 milióna referencií z približne
+2,5 milióna prác v PubMed Central a identifikovali 4\,046 vymyslených referencií
+v 2\,810 prácach. Podiel prác s aspoň jednou vymyslenou referenciou vzrástol
+z jednej z 2\,828 prác v roku 2023 na jednu z 277 prác v prvých týždňoch roka 2026.
+Doteraz najrozsiahlejšiu analýzu predstavili \citet{zhao2026wild}, ktorí overili
+111 miliónov referencií z 2,5 milióna prác v archívoch arXiv, bioRxiv, SSRN
+a PubMed Central. Po rozšírení jazykových modelov zaznamenali prudký nárast
+neexistujúcich referencií a len pre rok 2025 konzervatívne odhadli 146\,932
+halucinovaných citácií.
+
+\section{Typológie chýb v referenciách}
+\label{sec:typologie}
+
+Rozlíšenie medzi vymyslenou referenciou a skutočnou, no chybnou referenciou
+\citep{walters2023fabrication} sa pre detailnú analýzu ukázalo ako málo špecifické.
+Novšie práce preto chyby členia podrobnejšie, spravidla po jednotlivých poliach
+referencie. Taxonómia nástroja CiteTracer \citep{li2026citetracer} obsahuje 12 kódov
+v troch triedach: \emph{REAL} (napríklad presná zhoda, odlišný formát alebo zoznam
+autorov skrátený na \uv{et al.}), \emph{POTENTIAL} (napríklad variant mena autora
+alebo prípady, ktoré nemožno jednoznačne rozhodnúť) a \emph{HALLUCINATED}
+(vymyslené alebo vzájomne nezlučiteľné údaje). Benchmark HALLMARK
+\citep{reizinger2026hallmark} definuje 14 typov halucinácií v troch úrovniach
+náročnosti, od chýb zistiteľných jednoduchou kontrolou až po názvy, ktoré sa od
+skutočnej práce líšia jedným alebo dvoma slovami, a úplne vymyslené, no realistické
+záznamy. Pre každý záznam navyše uvádza šesť diagnostických testov: rozlíšenie DOI,
+zhodu názvu, konzistenciu autorov, overenie miesta publikovania, úplnosť polí a zhodu medzi
+databázami.
+
+Spoločným znakom týchto typológií je posudzovanie referencie pole po poli. Na tento
+prístup nadväzuje aj táto práca, no namiesto otázky, \emph{či} je referencia chybná,
+sa zameriava na otázku, \emph{prečo} konkrétne pole vzniklo práve takto.
+
+\section{Automatické overovanie referencií}
+\label{sec:overovanie_referencii}
+
+Základom overovania je priradenie referencie k záznamu v bibliografickej databáze,
+napríklad Crossref, OpenAlex, Semantic Scholar alebo PubMed. Pri referenciách bez
+identifikátora DOI ide o úlohu párovania záznamov (\emph{record linkage})
+s neúplnými a nepresnými metadátami. \citet{guenci2025pipeline} navrhli pre databázu
+OpenCitations Meta postup, ktorý sa dopytuje kaskádovo, od
+najprísnejších kombinácií polí (DOI spolu s rokom alebo názvom) po voľnejšie
+(napríklad rok, autor a strana). Kandidátov hodnotí bodovým skóre: zhoda DOI
+15 bodov, názov 10 až 14 bodov podľa miery podobnosti, autor 7, strany 8, ročník 3
+a rok 1 bod, s prahom 26 zo 48 bodov. Ak metadáta nestačia, neštruktúrovaný text
+referencie spracuje nástroj GROBID a párovanie sa zopakuje. Na ručne overenej
+vzorke dosiahol postup presnosť 100\,\% a návratnosť 75,7\,\%, na reálnych dátach
+z Crossrefu bez využitia DOI návratnosť 58,3\,\%. Autori upozorňujú aj na typické
+nekonzistencie metadát, napríklad rozdiel jedného roka medzi dátumom online
+a tlačeného vydania.
+
+V rokoch 2025 a 2026 vzniklo viacero nástrojov, ktoré majú odhaliť vymyslené
+referencie v rukopisoch. CheckIfExist \citep{abbonato2026checkifexist} overuje
+referencie súčasne voči databázam Crossref, Semantic Scholar a OpenAlex. Nástroj
+CiteVerifier, vyvinutý v rámci štúdie GhostCite \citep{xu2026ghostcite}, kombinuje
+vyrovnávaciu pamäť, opätovné parsovanie referencií pomocou jazykového modelu
+a párovanie na základe podobnosti reťazcov. CiteTracer \citep{li2026citetracer}
+extrahuje referencie z PDF a BibTeX, dôkazy získava postupne z vyrovnávacej pamäte,
+z odkazov URL a z ôsmich verejných bibliografických databáz a o výsledku rozhodujú
+agenti založení na jazykových modeloch, špecializovaní na jednotlivé triedy
+taxonómie. Jeho výsledky uvádza časť~\ref{sec:benchmarky}; jeho benchmark je však
+zameraný len na informatiku. Benchmark CiteAudit
+\citep{yuan2026citeaudit} poskytuje štandardizovaný súbor skutočných aj vymyslených
+citácií na porovnanie takýchto nástrojov.
+
+K ďalším nástrojom patrí RefChecker~\citep{russinovich2026refchecker}, ktorý
+spracuje PDF, \LaTeX{}, BibTeX aj práce z arXivu, overuje referencie voči
+databázam Semantic Scholar, OpenAlex a Crossref a podozrivé referencie dohľadáva
+webovým vyhľadávaním pomocou jazykového modelu. HalluCiteChecker
+\citep{sakai2026hallucitechecker} je odľahčená sada nástrojov, ktorá úlohu delí
+na extrakciu citácií, ich overenie a párovanie so záznamami. Komerčný nástroj
+Hallucination Check spoločnosti GPTZero \citep{shmatko2026gptzero} kombinuje
+viacstupňové vyhľadávanie s jazykovým modelom, ktorý rozhoduje len v nejasných
+prípadoch, a pre každú citáciu uvádza najbližší nájdený zdroj a podobnosť
+jednotlivých častí citácie. Kontrola referencií na portáli AtomGPT
+\citep{neralla2026atomgpt} extrahuje polia jazykovým modelom a vyhľadáva ich
+v databáze Semantic Scholar; jej autori ukázali, že odhalenie závisí najmä od
+nezhody autorov, kým vierohodne znejúci názov je slabým signálom. Pre úplnosť
+treba spomenúť aj nástroj bibtex-updater~\citep{reizinger2026bibtexupdater},
+ktorý porovnáva záznamy BibTeX s databázami Crossref, OpenAlex, Semantic Scholar
+a DBLP a pre každý záznam uvádza nezhodné polia. Prehľad nástrojov uvádza
+tabuľka~\ref{tab:nastroje}.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Vybrané nástroje na rozlíšenie skutočných a vymyslených referencií.}
+  \label{tab:nastroje}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{4.2cm}}
+    \toprule
+    \textbf{Nástroj} & \textbf{Návratnosť} & \textbf{NFP} & \textbf{Ďalšie} \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{CiteTracer} \citep{li2026citetracer}: 2\,450 syntetických citácií} \\
+    \quad CiteTracer & -- & -- & správnosť 97,55\,\% (3 triedy) \\
+    \quad Hallucinator & 24,5\,\% & -- & presnosť 90,1\,\% \\
+    \quad GPTZero (vstup PDF) & -- & -- & F1 67,3\,\% \\
+    \multicolumn{4}{l}{\textbf{CiteTracer} \citep{li2026citetracer}: 957 skutočných vymyslených citácií} \\
+    \quad CiteTracer & 97,1\,\% & -- & -- \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{GPTZero} \citep{gptzero2026counts}: syntetické citácie CiteTracera} \\
+    \quad Hallucination Check & 99,1\,\%$^{a}$ / 28,9\,\%$^{b}$ & 0,2\,\% & -- \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{HALLMARK} \citep{reizinger2026hallmark}: časť \texttt{dev\_public}} \\
+    \quad len kontrola DOI & 21,8\,\% & 4,3\,\% & -- \\
+    \quad Claude Sonnet 4.6 bez databáz & 91,6\,\% & 16,1\,\% & -- \\
+    \quad agenti s prístupom k databázam & 96,7--99,0\,\% & 43--48\,\% & -- \\
+    \quad bibtex-updater & 82,0\,\% & 5,1\,\% & F1 0,88; horná hranica$^{c}$ \\
+    \midrule
+    \multicolumn{4}{l}{\textbf{CiteAudit} \citep{yuan2026citeaudit}: 9\,442 citácií, z toho 2\,967 vymyslených} \\
+    \quad GPTZero & -- & -- & F1 0,734 / 0,313$^{d}$ \\
+    \quad GPT-5.2 & -- & -- & F1 0,955 / 0,331$^{d}$ \\
+    \quad systém autorov & -- & -- & F1 0,959 / 0,838$^{d}$ \\
+    \midrule
+    \multicolumn{4}{l}{\citet{badalova2026detecting}: 104 referencií, z toho 33 problémových} \\
+    \quad RefChecker & 97\,\% & 51\,\% & presnosť 47\,\% \\
+    \quad CheckIfExist & 94\,\% & 48\,\% & presnosť 48\,\% \\
+    \quad Hallucinator & 88\,\% & 39\,\% & presnosť 51\,\% \\
+    \quad HalluCiteChecker & 55\,\% & 28\,\% & presnosť 47\,\% \\
+    \quad HalRef & 73\,\% & 75\,\% & presnosť 31\,\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Benchmarky a porovnania nástrojov}
+\label{sec:benchmarky}
+
+Úspešnosť nástrojov sa dnes porovnáva na niekoľkých benchmarkoch. Ich výsledky
+však nie sú priamo porovnateľné, pretože sa líšia definíciou halucinovanej
+citácie, pomerom skutočných a vymyslených referencií aj tým, či nástroj dostane
+hotový záznam BibTeX, alebo si referencie musí sám extrahovať z PDF. Prehľad
+uvádza tabuľka~\ref{tab:benchmarky}.
+
+\textbf{CiteTracer.} Autori nástroja CiteTracer \citep{li2026citetracer} vytvorili
+syntetický benchmark s 2\,450 citáciami, ktoré vznikli kontrolovanými zmenami
+skutočných citácií. Na vstupe BibTeX dosiahol CiteTracer správnosť 97,55\,\% v troch
+triedach (skutočná, potenciálne chybná, halucinovaná). Z porovnávaných nástrojov
+mal Hallucinator pri halucinovaných citáciách návratnosť len 24,5\,\% pri presnosti
+90,1\,\% a GPTZero, testovaný iba na vstupe PDF, dosiahol pre halucinované citácie
+F1 67,3\,\%. Na 957 skutočných vymyslených citáciách z prác odmietnutých na
+konferencii ICLR 2026 a na ďalšej anonymnej konferencii CiteTracer označil ako
+halucinované 929 (97,1\,\%).
+
+\textbf{Spor o definíciu.} Spoločnosť GPTZero výsledky svojho nástroja na tomto
+benchmarku spochybnila \citep{gptzero2026counts}. CiteTracer považuje za
+halucináciu aj jediný nesprávny údaj, kým Hallucination Check označuje takéto
+citácie ako neisté alebo existujúce. Pri opakovanom behu na syntetickom benchmarku
+GPTZero uvádza mieru falošných poplachov 0,2\,\% (2 neisté predikcie z 1\,023
+skutočných citácií, žiadna označená ako vymyslená) a návratnosť 99,1\,\% po
+vylúčení citácií so zmeneným poradím autorov. Na všetkých 1\,156 halucinovaných
+citáciách benchmarku je však jeho návratnosť len 28,9\,\%. Rozdiel teda vychádza
+najmä z toho, či sa za halucináciu považuje aj skutočná práca s chybným poľom.
+
+\textbf{HALLMARK.} Benchmark HALLMARK \citep{reizinger2026hallmark} obsahuje
+2\,526 záznamov BibTeX so 14 typmi halucinácií v troch úrovniach náročnosti.
+Samotná kontrola DOI odhalí 21,8\,\% halucinácií pri miere falošných poplachov
+4,3\,\%. Najlepšie jazykové modely bez prístupu k databázam dosahujú vyššiu
+návratnosť (Claude Sonnet~4.6 91,6\,\%), ale aj viac falošných poplachov
+(16,1\,\%). Agenti s prístupom k databázam zvýšia návratnosť na 97 až 99\,\%,
+no miera falošných poplachov stúpne na 43 až 48\,\%, pretože každé chýbajúce
+vyhľadanie považujú za dôkaz vymyslenej práce. Nástroj bibtex-updater dosiahol
+návratnosť 82,0\,\% pri falošných poplachoch 5,1\,\% a kaskáda bibtex-updater
+s jazykovým modelom 99,0\,\% pri 3,7\,\%; keďže bibtex-updater vznikal spolu
+s benchmarkom, autori tento výsledok chápu ako hornú hranicu. Pri realistickom
+podiele približne 2\,\% vymyslených citácií by aj najlepší nezávislý overovateľ
+dosiahol presnosť len okolo 16\,\%. Podľa autorov preto o praktickej
+použiteľnosti nerozhoduje návratnosť, ale miera falošných poplachov.
+
+\textbf{CiteAudit.} Benchmark CiteAudit \citep{yuan2026citeaudit} obsahuje
+9\,442 citácií (6\,475 skutočných a 2\,967 vymyslených), rozdelených na
+generovanú časť s citáciami od viacerých jazykových modelov a reálnu časť
+z Google Scholar, OpenReview, arXivu a bioRxivu. Výsledky ukazujú veľký rozdiel
+medzi oboma časťami: GPTZero dosiahol F1 0,734 na generovanej, ale len 0,313 na
+reálnej časti, GPT-5.2 0,955 oproti 0,331. Multiagentový systém autorov dosiahol
+0,959 a 0,838.
+
+\textbf{Nezávislé porovnanie.} \citet{badalova2026detecting} porovnali päť verejne
+dostupných nástrojov na 104 ručne overených referenciách z troch dokumentov,
+z ktorých 33 bolo vymyslených alebo chybných (nesprávny názov, nezhodní autori
+alebo miesto publikovania, neplatné DOI). Z počtov v ich práci vychádza, že RefChecker
+odhalil 32 z 33 problémových referencií a CheckIfExist 31, oba však nesprávne
+označili 36, resp. 34 zo 71 správnych referencií (presnosť približne 47\,\%).
+HalluCiteChecker mal najmenej falošných poplachov (20), ale odhalil len 18
+problémových referencií. Hallucinator bol najvyváženejší (29 odhalených,
+28 falošných poplachov) a HalRef mal najnižšiu presnosť (24 odhalených,
+53 falošných poplachov). Autori uzatvárajú, že žiadny nástroj nie je spoľahlivý
+ako samostatná kontrola a že presnosť obmedzujú chyby extrakcie, neúplné
+metadáta a pokrytie databáz.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Výsledky nástrojov na vybraných benchmarkoch. \emph{Návratnosť} = podiel
+    vymyslených citácií, ktoré nástroj odhalil; \emph{NFP} (miera falošných poplachov)
+    = podiel správnych citácií, ktoré nástroj nesprávne označil ako vymyslené;
+    \emph{presnosť} = podiel skutočne vymyslených medzi citáciami, ktoré nástroj označil;
+    \emph{správnosť} = podiel všetkých správnych odpovedí. Hodnoty pri
+    \citet{badalova2026detecting} sú vypočítané z počtov uvedených v ich práci.
+    Výsledky z rôznych riadkov nie sú navzájom priamo porovnateľné.}
+  \label{tab:benchmarky}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X r r >{\raggedright\arraybackslash}p{3.4cm}}
+    \toprule
+    \textbf{Zdroj a údaje} & \textbf{Nástroj} & \textbf{Návratnosť} & \textbf{NFP} & \textbf{Ďalšie} \\
+    \midrule
+    CiteTracer \citep{li2026citetracer}: 2\,450 syntetických citácií
+      & CiteTracer & -- & -- & správnosť 97,55\,\% (3 triedy) \\
+      & Hallucinator & 24,5\,\% & -- & presnosť 90,1\,\% \\
+      & GPTZero (vstup PDF) & -- & -- & F1 67,3\,\% \\
+    \quad 957 skutočných vymyslených citácií & CiteTracer & 97,1\,\% & -- & -- \\
+    \midrule
+    GPTZero \citep{gptzero2026counts}: syntetické citácie CiteTracera
+      & Hallucination Check & 99,1\,\%$^{a}$ / 28,9\,\%$^{b}$ & 0,2\,\% & -- \\
+    \midrule
+    HALLMARK \citep{reizinger2026hallmark}: časť \texttt{dev\_public}
+      & len kontrola DOI & 21,8\,\% & 4,3\,\% & -- \\
+      & Claude Sonnet 4.6 bez databáz & 91,6\,\% & 16,1\,\% & -- \\
+      & agenti s prístupom k databázam & 96,7--99,0\,\% & 43--48\,\% & -- \\
+      & bibtex-updater & 82,0\,\% & 5,1\,\% & F1 0,88; horná hranica$^{c}$ \\
+    \midrule
+    CiteAudit \citep{yuan2026citeaudit}: 9\,442 citácií, 2\,967 vymyslených
+      & GPTZero & -- & -- & F1 0,734 / 0,313$^{d}$ \\
+      & GPT-5.2 & -- & -- & F1 0,955 / 0,331$^{d}$ \\
+      & systém autorov & -- & -- & F1 0,959 / 0,838$^{d}$ \\
+    \midrule
+    \citet{badalova2026detecting}: 104 referencií, 33 problémových
+      & RefChecker & 97\,\% & 51\,\% & presnosť 47\,\% \\
+      & CheckIfExist & 94\,\% & 48\,\% & presnosť 48\,\% \\
+      & Hallucinator & 88\,\% & 39\,\% & presnosť 51\,\% \\
+      & HalluCiteChecker & 55\,\% & 28\,\% & presnosť 47\,\% \\
+      & HalRef & 73\,\% & 75\,\% & presnosť 31\,\% \\
+    \bottomrule
+  \end{tabularx}
+
+  \smallskip
+  \raggedright\footnotesize
+  $^{a}$ bez citácií so zmeneným poradím autorov; $^{b}$ na všetkých 1\,156 halucinovaných
+  citáciách; $^{c}$ nástroj vznikol spolu s benchmarkom; $^{d}$ generovaná / reálna časť.
+\end{table}
+
+Z porovnaní vyplývajú tri poznatky dôležité pre túto prácu. Po prvé, výsledky
+závisia od definície halucinácie, najmä od toho, či sa skutočná práca s chybným
+poľom počíta ako halucinácia. Po druhé, na reálnych dátach sú nástroje výrazne
+horšie než na syntetických. Po tretie, rozhodujúcim problémom sú falošné poplachy,
+ktoré vznikajú aj vtedy, keď databáza skutočnú prácu nenájde. Väčšina nástrojov
+si navyše referencie z PDF extrahuje sama, takže chyby extrakcie sa miešajú
+s chybami samotného overovania.
+
+\section{Overovanie podpory tvrdenia citovanou prácou}
+\label{sec:podpora_tvrdenia}
+
+Existencia referencie je len prvou úrovňou správnosti citácie: citovaná práca musí
+aj podporovať tvrdenie, pri ktorom je uvedená. \citet{press2024citeme} vytvorili
+ručne kurátorovaný benchmark CiteME so 130 úryvkami z vedeckých prác, pri ktorých
+treba určiť citovanú prácu. Odborníci dosiahli úspešnosť 69,7\,\% s priemerným
+časom 38,2 sekundy, kým jazykové modely bez prístupu k nástrojom len 4,2 až
+18,5\,\%. Navrhnutý agent CiteAgent, ktorý vyhľadáva v databáze Semantic Scholar
+a číta plné texty prác, dosiahol s modelom GPT-4o úspešnosť 35,3\,\%.
+
+\citet{alvarez2024zeroshot} skúmali súvisiacu úlohu, overenie, či dôkazový dokument
+tvrdenie podporuje alebo vyvracia. Namiesto tvrdení napísaných expertmi použili
+priamo citačné vety z literatúry (dataset SCitance so 656 inštanciami odvodený
+z datasetu SciFact) a negácie vytvorené jazykovým modelom. Model GPT-4 bez
+trénovacích príkladov dosiahol 80,1 micro-F1, viac ako špecializovaný model
+MultiVerS (73,8).
+
+Tieto práce sa zameriavajú na vzťah medzi tvrdením a citovanou prácou, nie na
+správnosť samotnej referencie. Pre túto prácu sú dôležité tým, že citačná veta,
+teda kontext citácie, je prirodzenou jednotkou, na ktorej možno neskôr overovať
+aj to, či skutočná citovaná práca tvrdenie podporuje.
+
+\section{Prehľad metód analýzy výstupu modelu}
+\label{sec:metody}
+
+Metódy, ktorými sa dá skúmať, prečo jazykový model vygeneroval konkrétny
+výstup, možno rozdeliť do štyroch skupín podľa toho, aký prístup
+k modelu vyžadujú: experimenty so vstupom a výstupom (fungujú aj pri
+uzavretých komerčných modeloch), atribúcia na vstupné tokeny,
+mechanistická interpretovateľnosť a atribúcia na tréningové dáta.
+Posledné tri skupiny vyžadujú model s otvorenými váhami, posledná aj
+prístup k tréningovému datasetu.
+
+\subsection{Experimenty so vstupom a výstupom (black-box)}
+\label{subsec:blackbox}
+
+\begin{itemize}
+  \item \textbf{Ablácia promptu a vymazanie vstupu.} Postupné odoberanie
+    alebo menenie častí vstupu a sledovanie zmeny výstupu. Ide o
+    behaviorálnu obdobu metód vymazania vstupu \citep{li2016erasure},
+    ktoré priamo merajú vplyv odstránenia časti vstupu na výstup.
+
+  \item \textbf{Kontrafaktuálne prompty.} Minimálne dvojice vstupov,
+    ktoré sa líšia v jednej vlastnosti. Kontrafaktuálne vysvetlenie
+    skúma, ako zmeniť vstup, aby model zvolil inú odpoveď
+    \citep{yin2022contrastive}.
+
+  \item \textbf{Opakované vzorkovanie.} Viacnásobné generovanie pri
+    nenulovej teplote odlíši stabilné správanie modelu od náhody pri
+    vzorkovaní; dekódovacia stratégia výrazne ovplyvňuje charakter
+    výstupu \citep{holtzman2020curious}. Pri referenciách sa dá využiť
+    protokol konzistenčných otázok v nezávislých reláciách
+    \citep{agrawal2024hallucinating}.
+
+  \item \textbf{Log-pravdepodobnosti tokenov.} Ak ich API poskytuje,
+    ukazujú, ktoré alternatívy model na kritickom mieste zvažoval a
+    s akou pravdepodobnosťou.
+
+  \item \textbf{Samovysvetlenia modelu.} Odpoveď modelu na otázku
+    \uv{prečo} vrátane chain-of-thought nie je verným záznamom výpočtu;
+    vysvetlenia bývajú ovplyvnené skrytými faktormi, ktoré model
+    nespomenie
+    \citep{turpin2023unfaithful,lanham2023faithfulness,chen2025reasoning}.
+    Slúžia len ako zdroj hypotéz.
+\end{itemize}
+
+\subsection{Atribúcia na vstupné tokeny}
+\label{subsec:atribucia}
+
+Atribúcia priraďuje každému vstupnému tokenu skóre, nakoľko prispel ku
+konkrétnemu výstupnému tokenu.
+
+\begin{itemize}
+  \item \textbf{Gradientové metódy.} Saliency mapy z gradientu výstupu
+    vzhľadom na vstup \citep{simonyan2013saliency}, gradient $\times$
+    input \citep{shrikumar2016blackbox} a integrated gradients
+    \citep{sundararajan2017axiomatic}.
+
+  \item \textbf{Kontrastívna atribúcia.} Namiesto otázky \uv{prečo $A$}
+    sa pýta \uv{prečo $A$, a nie $B$}; kontrastívne vysvetlenia lepšie
+    zachytávajú jazykovo relevantné dôkazy a vzdialenejší kontext
+    \citep{yin2022contrastive}.
+
+  \item \textbf{Attention mapy.} Sú len orientačné, pretože váhy
+    pozornosti nemožno považovať za vysvetlenie
+    \citep{jain2019attention}.
+
+  \item \textbf{Nástroje.} Knižnica Inseq sústreďuje atribučné metódy
+    pre generatívne modely vrátane kontrastívnej atribúcie a atribúcie
+    vnúteného výstupu \citep{sarti2023inseq}; sčasti stavia na knižnici
+    Captum \citep{kokhlikyan2020captum}.
+\end{itemize}
+
+\subsection{Mechanistická interpretovateľnosť}
+\label{subsec:mechanisticka}
+
+\begin{itemize}
+  \item \textbf{Logit lens a tuned lens.} Dekódovanie medzivrstvových
+    reprezentácií do distribúcie nad slovníkom ukazuje, v ktorej vrstve
+    sa výstup formuje \citep{nostalgebraist2020logitlens,belrose2023tuned}.
+
+  \item \textbf{Activation patching (causal tracing).} Výmena aktivácií
+    medzi čistým a poškodeným behom lokalizuje, kde sú uložené faktické
+    asociácie \citep{meng2022locating}; nadväzujúca práca opisuje
+    viackrokový proces vybavovania faktov \citep{geva2023dissecting}.
+    Metódy založené na patchingu poskytujú kauzálne záruky za cenu
+    vyššej výpočtovej náročnosti \citep{sarti2023inseq}.
+
+  \item \textbf{Probing.} Klasifikátor natrénovaný na aktiváciách
+    zisťuje, či obsahujú určitý koncept; ukazuje však skôr koreláciu než
+    to, že model informáciu skutočne používa \citep{belinkov2022probing}.
+
+  \item \textbf{Sparse autoencodery.} Rozkladajú aktivácie na
+    interpretovateľné črty aj vo veľkých modeloch
+    \citep{templeton2024scaling}; pomocou nich boli nájdené črty
+    \uv{známosti entity}, ktoré kauzálne riadia halucinácie
+    \citep{ferrando2025entity}.
+
+  \item \textbf{Attribution graphs (circuit tracing).} Pre konkrétny
+    prompt vytvárajú graf príspevkov interpretovateľných čŕt k výstupnému
+    tokenu \citep{ameisen2025circuit}; aplikované na analýzu halucinácií
+    a obvodu \uv{nemôžem odpovedať} \citep{lindsey2025biology}.
+    Open-source implementácia je knižnica circuit-tracer
+    \citep{circuittracer2025}.
+
+  \item \textbf{Steering.} Pridanie alebo odobratie smeru v aktiváciách
+    počas generovania overuje kauzálnu úlohu nájdenej črty
+    \citep{turner2024steering,rimsky2023caa,ferrando2025entity}.
+\end{itemize}
+
+\subsection{Atribúcia na tréningové dáta}
+\label{subsec:data}
+
+\begin{itemize}
+  \item \textbf{Vyhľadanie doslovných zhôd.} OLMoTrace hľadá úseky
+    výstupu modelov OLMo v celom tréningovom korpuse
+    \citep{liu2025olmotrace}; infini-gram umožňuje počítať frekvenciu
+    ľubovoľných $n$-gramov vo veľkých korpusoch \citep{liu2024infinigram}.
+
+  \item \textbf{Influence functions.} Odhadujú, ktoré tréningové
+    príklady najviac ovplyvnili daný výstup \citep{grosse2023influence}.
+\end{itemize}
+
+\subsection{Nástroje}
+\label{subsec:nastroje}
+
+Pre experimenty s vnútornými stavmi otvorených modelov sa používajú
+knižnice TransformerLens \citep{nanda2022transformerlens} a nnsight
+\citep{fiottokaufman2025nnsight}, pre atribúciu Inseq
+\citep{sarti2023inseq} a Captum \citep{kokhlikyan2020captum}, pre
+attribution graphs circuit-tracer s rozhraním Neuronpedia
+\citep{circuittracer2025}.
+
+
+\section{Zhrnutie a miesto tejto práce}
+\label{sec:miesto_prace}
+
+Doterajší výskum odpovedá najmä na otázky, \emph{ako často} jazykové modely
+vymýšľajú referencie a \emph{aké} chyby pritom vznikajú (tabuľka~\ref{tab:prehlad_studii}).
+Štúdie merajú podiel vymyslených referencií pre rôzne modely a odbory, audity
+dokumentujú ich rastúci výskyt v publikovanej literatúre, typológie chyby podrobne
+členia a overovacie nástroje ich dokážu s rôznou spoľahlivosťou odhaliť.
+
+\begin{table}[H]
+  \centering
+  \caption{Prehľad vybraných empirických štúdií vymyslených referencií}
+  \label{tab:prehlad_studii}
+  \small
+  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Štúdia} & \textbf{Údaje} & \textbf{Hlavné zistenie} \\
+    \midrule
+    \citet{walters2023fabrication} & GPT-3.5 a GPT-4, 42 tém
+      & vymyslených 55\,\% (GPT-3.5) a 18\,\% (GPT-4) referencií \\
+    \citet{xu2026ghostcite} & 13 modelov, 40 oblastí informatiky, 375\,440 citácií
+      & vymýšľajú všetky modely, približne 14 až 95\,\% \\
+    \citet{naser2026llmscite} & 10 komerčných modelov, 4 odbory, 69\,557 citácií
+      & bez požiadavky na citácie ich modely negenerujú \\
+    \citet{topaz2026biomedical} & 26 modelov, 69 biomedicínskych pasáží
+      & 55\,\% vymyslených, 15\,\% správnych vo všetkých poliach \\
+    \citet{sakai2026hallucitation} & práce ACL, NAACL a EMNLP 2024--2025
+      & takmer 300 prác s neexistujúcou referenciou \\
+    \citet{topaz2026lancet} & 2,5 milióna prác v PubMed Central
+      & 4\,046 vymyslených referencií, výrazný nárast od roku 2023 \\
+    \citet{zhao2026wild} & 111 miliónov referencií, 2,5 milióna prác
+      & odhad 146\,932 halucinovaných citácií v roku 2025 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Zároveň zostávajú otvorené viaceré otázky, na ktoré táto práca nadväzuje:
+\begin{itemize}
+  \item Výskum sa sústreďuje na komerčné modely, ku ktorých vnútornému fungovaniu nie
+    je prístup. Otázka, \emph{prečo} model vygeneroval konkrétnu chybnú hodnotu,
+    preto zostáva do veľkej miery nezodpovedaná.
+  \item Chyby sa opisujú na úrovni referencie alebo poľa, no mechanizmus, ktorý vedie
+    ku konkrétnej hodnote poľa (napríklad známy autor z danej oblasti, vzor DOI
+    typický pre vydavateľa alebo posunutý rok), sa skúma len okrajovo.
+  \item Verejne dostupné dátové súbory neobsahujú opakované generovanie pri
+    kontrolovanej teplote ani pravdepodobnosti tokenov, ktoré by umožnili odlíšiť
+    stabilné naučené asociácie od náhodného dopĺňania.
+\end{itemize}
+
+Táto práca preto presúva dôraz z detekcie na vysvetlenie. Referencie analyzuje pole
+po poli na modeli s otvorenými váhami aj otvorenými tréningovými dátami a kombinuje
+overenie voči bibliografickým databázam, opakované generovanie, pravdepodobnosti
+tokenov a metódy mechanistickej interpretovateľnosti. Cieľ práce podrobne formuluje
+kapitola~\ref{chap:ciel}.

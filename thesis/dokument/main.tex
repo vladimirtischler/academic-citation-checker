@@ -1,0 +1,210 @@
+%\documentclass[12pt, twoside, openany]{book}   % obojstranná tlač
+\documentclass[12pt, oneside]{book}  % jednostranná tlač
+\linespread{1.25} % hodnota 1.25 zodpovedá riadkovaniu 1,5
+\pagestyle{plain}
+
+% -------------------
+% --- Balíky
+% -------------------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3.5cm,right=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english,slovak]{babel}   % hlavný jazyk = posledný (slovenčina); \uv{...} = slovenské úvodzovky
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{emptypage}
+\usepackage{pdfpages}                % vloženie zadania (PDF) ako celej strany
+\usepackage[numbers]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\captionsetup[sub]{font=footnotesize}
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{0pt}
+\usepackage[hidelinks,breaklinks]{hyperref}   % hyperref načítať ako posledný
+
+% -------------------
+% --- Údaje o práci   (overené podľa zadania z AIS)
+% -------------------
+\def\mfrok{2027}
+\def\mftitle{Automatic Citation Integrity Verification for LLM-Assisted Academic Writing} % podľa zadania (SK: Automatické overenie integrity citácií pre akademické písanie s asistenciou LLM)
+\def\mfthesistype{Diplomová práca}
+\def\mfauthor{Bc. Vladimír Tischler}
+\def\mfskolitel{Mgr. Marek Šuppa}
+\def\mfplacedate{Bratislava, \mfrok}
+\def\mfuniversity{UNIVERZITA KOMENSKÉHO V BRATISLAVE}
+\def\mffaculty{FAKULTA MATEMATIKY, FYZIKY A INFORMATIKY}
+\def\mfprogram{Aplikovaná informatika}       % podľa zadania
+\def\mfodbor{Informatika}                    % podľa zadania
+\def\mfpracovisko{Katedra aplikovanej informatiky}
+
+\begin{document}
+\frontmatter
+
+% -------------------
+% --- Obálka
+% -------------------
+\thispagestyle{empty}
+\noindent
+\begin{minipage}{\textwidth}
+    \begin{center}
+        \textbf{\mfuniversity \\ \mffaculty}
+    \end{center}
+\end{minipage}
+
+\vfill
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{images/FMFI_logo_BP.png}
+\end{center}
+\begin{center}
+    \textbf{\MakeUppercase{\Large\mftitle}}\\
+    \mfthesistype
+\end{center}
+\vfill
+\mfrok \hfill \mfauthor
+\cleardoublepage
+% --- koniec obálky
+
+% -------------------
+% --- Titulný list
+% -------------------
+\thispagestyle{empty}
+\noindent
+\begin{minipage}{\textwidth}
+    \begin{center}
+        \textbf{\mfuniversity \\ \mffaculty}
+    \end{center}
+\end{minipage}
+
+\vfill
+\begin{center}
+    \includegraphics[width=0.4\textwidth]{images/FMFI_logo_BP.png}
+\end{center}
+\begin{center}
+    \textbf{\MakeUppercase{\Large\mftitle}}\\
+    \mfthesistype
+\end{center}
+\vfill
+
+\begin{tabular}{l l}
+Študijný program: & \mfprogram \\
+Študijný odbor: & \mfodbor \\
+Školiace pracovisko: & \mfpracovisko \\
+Školiteľ: & \mfskolitel \\
+\end{tabular}
+
+\vfill
+\noindent
+\mfplacedate \hfill \mfauthor
+\cleardoublepage
+% --- koniec titulného listu
+
+% -------------------
+% --- Zadanie z AIS
+% -------------------
+% Zadanie z AIS (zadanie.PDF v tomto priečinku), vložené ako celá strana.
+% V tlačenej verzii zadanie s podpismi, v elektronickej bez podpisov.
+\includepdf[pages=-]{zadanie.PDF}
+% --- koniec zadania
+
+% -------------------
+% --- Čestné prehlásenie
+% -------------------
+\newpage
+\thispagestyle{empty}
+{~}\vspace{12cm}
+
+\noindent
+\begin{minipage}{0.25\textwidth}~\end{minipage}
+\begin{minipage}{0.75\textwidth}
+Čestne prehlasujem, že celú prácu vrátane všetkých príloh a obrázkov som
+vypracoval samostatne s použitím uvedenej literatúry a nástrojov umelej
+inteligencie, pod odborným vedením školiteľa. Prehlasujem, že nástroje umelej
+inteligencie som použil v súlade s príslušnými právnymi predpismi, akademickými
+právami a slobodami a etickými a morálnymi zásadami, pri dodržaní akademickej
+integrity, a že ich použitie je v práci primerane vyznačené.
+\newline \newline
+\end{minipage}
+\vfill
+~ \hfill {\hbox to 6cm{\dotfill}} \\
+\mfplacedate \hfill \mfauthor
+\vfill\eject \cleardoublepage
+% --- koniec prehlásenia
+
+% -------------------
+% --- Poďakovanie
+% -------------------
+\newpage
+\thispagestyle{empty}
+\chapter*{Poďakovanie}\label{chap:podakovanie}
+% TODO: text poďakovania
+
+\vfill\eject
+% --- koniec poďakovania
+
+% -------------------
+% --- Abstrakty
+% -------------------
+\newpage
+\thispagestyle{empty}
+\chapter*{Abstrakt}\label{chap:abstrakt}
+\input{abstrakt}
+
+\paragraph*{Kľúčové slová:} veľké jazykové modely, halucinácie, bibliografické referencie, overovanie citácií, open-source modely
+
+\newpage
+\thispagestyle{empty}
+\begin{otherlanguage}{english}
+\chapter*{Abstract}\label{chap:abstract}
+\input{abstract}
+
+\paragraph*{Keywords:} large language models, hallucination, bibliographic references, citation verification, open-source models
+\end{otherlanguage}
+% --- koniec abstraktov
+
+% -------------------
+% --- Obsah a zoznamy
+% -------------------
+\newpage
+\tableofcontents
+
+\newpage
+\listoffigures
+\listoftables
+
+\mainmatter
+
+% -------------------
+% --- Kapitoly
+% -------------------
+\input{kapitoly/01_uvod}
+\input{kapitoly/02_sucasny_stav}        % a) súčasný stav riešenej problematiky
+\input{kapitoly/03_ciel_prace}          % b) cieľ práce
+\input{kapitoly/04_metodika}            % c) metodika práce a metódy skúmania
+\input{kapitoly/05_navrh_softveru}      % d) návrh softvérového diela
+\input{kapitoly/06_vysledky}            % e) výskum a výsledky
+\input{kapitoly/07_diskusia}            % f) interpretácia výsledkov, diskusia
+\input{kapitoly/08_zaver}
+
+% -------------------
+% --- Literatúra
+% -------------------
+\bibliographystyle{plainnat}
+\bibliography{literatura}
+
+% -------------------
+% --- Prílohy
+% -------------------
+\appendix
+\input{prilohy/A_manual}                % g) krátky manuál
+
+\end{document}

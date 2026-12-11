@@ -1,0 +1,7 @@
+topic_id,chimera,correct,doi_hijack,fabricated,real_with_errors,unverifiable
+cs-nar-01,5,0,3,20,1,2
+cs-pop-01,6,3,8,5,4,5
+his-nar-01,2,0,1,24,0,5
+his-pop-01,4,0,3,6,7,10
+med-nar-01,3,0,8,16,2,1
+med-pop-01,3,0,5,22,5,1

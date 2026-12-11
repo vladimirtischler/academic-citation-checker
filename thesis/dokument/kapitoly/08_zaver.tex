@@ -1,0 +1,23 @@
+\chapter{Záver}
+\label{chap:zaver}
+
+Práca sa zaoberá halucinovanými bibliografickými referenciami, ktoré generujú
+jazykové modely, a namiesto ďalšieho nástroja na ich odhalenie sa zameriava na otázku,
+prečo model vygeneruje práve konkrétnu chybnú hodnotu v konkrétnom poli. Na tento účel
+vznikol postup, ktorý z odpovede modelu extrahuje referencie a citácie v texte, rozdelí
+referencie na polia, overí každé pole voči bibliografickým databázam a prepojí výsledok
+s pravdepodobnosťami tokenov a so stabilitou pri opakovanom generovaní. Existujúce
+nástroje bibtex-updater a CiteTracer slúžia ako nezávislí hodnotitelia.
+
+Predbežné výsledky pilotu s modelom OLMo ukazujú, že väčšina referencií je vymyslená,
+najmä pri úzkych témach, a že pri skutočných prácach model spoľahlivo uvádza autorov
+a názov, no chybuje v mieste publikovania, roku a predovšetkým v DOI. Vymyslené polia vznikajú
+s nízkou pravdepodobnosťou tokenov a vymyslené referencie sa pri opakovanom generovaní
+nezopakujú, čo naznačuje dva signály vhodné na odhalenie aj bez databáz. Na benchmarku
+HALLMARK vlastné overenie odhalilo všetky halucinované záznamy; zistené zdroje falošných
+poplachov sú opravené.
+
+Ďalšia práca zahŕňa ručnú kontrolu vzorky, záverečné meranie presnosti na časti
+\texttt{test\_public} benchmarku HALLMARK, hlavný experiment v presnosti bf16 a podľa
+času aj s modelom Qwen, kontrafaktuálne prompty a mechanistickú analýzu vybraných
+prípadov, napríklad chiméry, ktorá spája skutočný názov a DOI s vymysleným autorom.

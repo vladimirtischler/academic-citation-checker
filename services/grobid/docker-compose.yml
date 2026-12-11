@@ -1,0 +1,8 @@
+services:
+  grobid-crf:
+    image: grobid/grobid:0.9.0-crf
+    mem_limit: 4g
+    init: true
+    ulimits: { core: 0 }
+    ports: ["8072:8070"]
+    restart: unless-stopped

@@ -1,0 +1,11 @@
+ref_field,correct field,fake reference,wrong field
+authors,0.68,0.08,0.21
+doi,0.57,0.02,0.08
+in_text_author,0.22,0.06,0.98
+in_text_year,0.95,0.4,0.94
+issue,0.36,0.22,0.52
+pages,0.23,0.04,0.26
+title,0.8,0.1,0.79
+venue,0.97,0.26,0.24
+volume,0.89,0.89,0.21
+year,1.0,1.0,1.0

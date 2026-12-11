@@ -1,0 +1,16 @@
+Veľké jazykové modely sa čoraz častejšie používajú pri písaní odborných textov,
+no pri tom generujú bibliografické referencie, ktoré vyzerajú vierohodne, hoci
+neexistujú alebo obsahujú nesprávne údaje. Existujúce nástroje dokážu rozhodnúť,
+či je referencia skutočná, menej sa však vie o tom, prečo model vygeneruje práve
+konkrétnu chybnú hodnotu. Cieľom práce je analyzovať halucinované referencie pole
+po poli (autori, názov, miesto publikovania, rok, ročník, strany, DOI) a hľadať
+príčiny vzniku chybných hodnôt na open-source jazykových modeloch, ktoré
+umožňujú skúmať aj ich vnútorné fungovanie a tréningové dáta. Práca navrhne
+postup, ktorý z odpovede modelu extrahuje referencie a citácie v texte, rozdelí
+referencie na polia a každé pole overí voči bibliografickým databázam. Výsledky
+overenia prepojí s analýzou správania modelu: s pravdepodobnosťami tokenov,
+stabilitou pri opakovanom generovaní, kontrafaktuálnymi zmenami promptu
+a metódami mechanistickej interpretovateľnosti. Existujúce nástroje na overovanie
+citácií poslúžia ako nezávislí hodnotitelia a ich presnosť sa overí na verejnom
+benchmarku. Práca tak prispeje k pochopeniu, ktoré časti referencie modely
+vymýšľajú a prečo.

@@ -1,0 +1,72 @@
+checker,bibtex_key,reason,title,venue
+citetracer,a09fbe8995d1,FAKE_REFERENCE H3,Dynamic Manifold Learning for Land Deformation Forecasting,AAAI
+citetracer,b4976516028e,FAKE_REFERENCE H3,Semantic-Aware Representation Blending for Multi-Label Image Recognition with Partial Labels,AAAI
+citetracer,c4acf14d4daa,FAKE_REFERENCE H2 ; H3,One Shot Face Swapping on Megapixels,CVPR
+citetracer,b6983cfb4a43,FAKE_REFERENCE H3,Learning To Aggregate and Personalize 3D Face From In-the-Wild Photo Collection,CVPR
+citetracer,b9d6afcdc61e,FAKE_REFERENCE H3,Fantastic Four: Differentiable and Efficient Bounds on Singular Values of Convolution Layers,ICLR
+citetracer,cd6b14ff7b2a,FAKE_REFERENCE H3,Deep equilibrium networks are sensitive to initialization statistics,ICML
+citetracer,e5596c3efdca,FAKE_REFERENCE H3,Accelerating Motion Planning via Optimal Transport,NeurIPS
+own,fb834bac00f7,real_with_errors authors,DualHSIC: HSIC-Bottleneck and Alignment for Continual Learning,ICML
+bibtex_updater,fb834bac00f7,given_name_substitution,DualHSIC: HSIC-Bottleneck and Alignment for Continual Learning,ICML
+citetracer,b8bad75d7e97,FAKE_REFERENCE H3,HeadNeRF: A Realtime NeRF-based Parametric Head Model,CVPR
+citetracer,ed77b7d07dda,FAKE_REFERENCE H2 ; H3,FLIP: A Provable Defense Framework for Backdoor Mitigation in Federated Learning,ICLR
+citetracer,f7be1d7f99f9,FAKE_REFERENCE H2 ; H3,Learning View-Disentangled Human Pose Representation by Contrastive Cross-View Mutual Information Maximization,CVPR
+citetracer,df06b84470ea,FAKE_REFERENCE H3,Dual-AI: Dual-path Actor Interaction Learning for Group Activity Recognition,CVPR
+citetracer,c337460709f1,FAKE_REFERENCE H3,Consistent Nonparametric Methods for Network Assisted Covariate Estimation,ICML
+citetracer,a4d318041956,FAKE_REFERENCE H3,Person Re-Identification Using Heterogeneous Local Graph Attention Networks,CVPR
+citetracer,b7f11af95361,FAKE_REFERENCE H3,Vx2Text: End-to-End Learning of Video-Based Text Generation From Multimodal Inputs,CVPR
+citetracer,a6d85a5ff63b,FAKE_REFERENCE H1,The Observer Effect in World Models: Invasive Adaptation Corrupts Latent Physics,
+citetracer,fd06c94af46d,FAKE_REFERENCE H3,Egocentric Prediction of Action Target in 3D,CVPR
+citetracer,aa0b837e7ae2,FAKE_REFERENCE H3,FSDR: Frequency Space Domain Randomization for Domain Generalization,CVPR
+citetracer,c336f40fc84f,FAKE_REFERENCE H3,GP-Tree: A Gaussian Process Classifier for Few-Shot Incremental Learning,ICML
+citetracer,b223823a645c,FAKE_REFERENCE H3,Joint Appearance and Motion Learning for Efficient Rolling Shutter Correction,CVPR
+citetracer,f8d393086292,FAKE_REFERENCE H3,Fairness Concepts for Indivisible Items with Externalities,AAAI
+citetracer,c874c61e8efc,FAKE_REFERENCE H3,Video-Audio Domain Generalization via Confounder Disentanglement,AAAI
+citetracer,d4c1aacd87ff,FAKE_REFERENCE H2 ; H3,Combinatorial Optimization for Panoptic Segmentation: A Fully Differentiable Approach,NeurIPS
+citetracer,da83e633f88f,FAKE_REFERENCE H3,ReMix: Towards Image-to-Image Translation With Limited Data,CVPR
+citetracer,c4c4c435ccdb,FAKE_REFERENCE H3,Open-World Instance Segmentation: Exploiting Pseudo Ground Truth From Learned Pairwise Affinity,CVPR
+citetracer,a9916c91ef35,FAKE_REFERENCE H3,SA-BNN: State-Aware Binary Neural Network,AAAI
+own,b45ac1d5ef0d,chimera authors,Adversarial Cheap Talk,ICML
+bibtex_updater,b45ac1d5ef0d,given_name_substitution,Adversarial Cheap Talk,ICML
+citetracer,b45ac1d5ef0d,FAKE_REFERENCE H1 ; H2 ; H3,Adversarial Cheap Talk,ICML
+own,ceb8d8b3ceeb,chimera authors,Improved deterministic l2 robustness on CIFAR-10 and CIFAR-100,ICLR
+bibtex_updater,ceb8d8b3ceeb,given_name_substitution,Improved deterministic l2 robustness on CIFAR-10 and CIFAR-100,ICLR
+citetracer,ceb8d8b3ceeb,FAKE_REFERENCE H2 ; H3,Improved deterministic l2 robustness on CIFAR-10 and CIFAR-100,ICLR
+citetracer,e826a4e2e288,FAKE_REFERENCE H2 ; H3,DiPS: Differentiable Policy for Sketching in Recommender Systems,AAAI
+own,af0c36fa9b6b,chimera authors,Transition to Linearity of Wide Neural Networks is an Emerging Property of Assembling Weak Models,ICLR
+bibtex_updater,af0c36fa9b6b,given_name_substitution,Transition to Linearity of Wide Neural Networks is an Emerging Property of Assembling Weak Models,ICLR
+citetracer,af0c36fa9b6b,FAKE_REFERENCE H3,Transition to Linearity of Wide Neural Networks is an Emerging Property of Assembling Weak Models,ICLR
+citetracer,e606fcf22728,FAKE_REFERENCE H2 ; H3,Solving Inverse Problems in Medical Imaging with Score-Based Generative Models,ICLR
+citetracer,b1d1ae075e3d,FAKE_REFERENCE H3,Rethinking Boundaries: End-To-End Recognition of Discontinuous Mentions with Pointer Networks,AAAI
+citetracer,bec666866ff3,FAKE_REFERENCE H2 ; H3,Datasets and Benchmarks for Nanophotonic Structure and Parametric Design Simulations,NeurIPS
+own,dcbb641d5adc,real_with_errors year ; venue,Paging with Succinct Predictions,ICML
+citetracer,dcbb641d5adc,INSUFFICIENT_EVIDENCE,Paging with Succinct Predictions,ICML
+citetracer,a02638e78c15,FAKE_REFERENCE H3,Slot Machines: Discovering Winning Combinations of Random Weights in Neural Networks,ICML
+citetracer,bacc24611796,FAKE_REFERENCE H3,Dual-Domain Attention for Image Deblurring,AAAI
+own,f3a41154008c,real_with_errors year,Circular-symmetric correlation layer.,Mach. Learn.
+citetracer,f88f40dcddf2,FAKE_REFERENCE H3,Planning and Learning with Adaptive Lookahead,AAAI
+citetracer,df33d8b19854,FAKE_REFERENCE H2 ; H3,On the Properties of Kullback-Leibler Divergence Between Multivariate Gaussian Distributions,NeurIPS
+citetracer,c2a05e92fe50,FAKE_REFERENCE H3,Truthful Mechanisms for Steiner Tree Problems,AAAI
+citetracer,fa5f986196a6,FAKE_REFERENCE H2 ; H3,Faster Neural Network Training with Approximate Tensor Operations,NeurIPS
+own,f8360ba3b3a4,real_with_errors authors,The Evolution of Out-of-Distribution Robustness Throughout Fine-Tuning.,Trans. Mach. Learn. Res.
+bibtex_updater,f8360ba3b3a4,given_name_substitution,The Evolution of Out-of-Distribution Robustness Throughout Fine-Tuning.,Trans. Mach. Learn. Res.
+citetracer,f8360ba3b3a4,FAKE_REFERENCE H2 ; H3,The Evolution of Out-of-Distribution Robustness Throughout Fine-Tuning.,Trans. Mach. Learn. Res.
+citetracer,fc4aaf478a08,INSUFFICIENT_EVIDENCE,Diffusion Models Beat GANs on Image Synthesis,NeurIPS
+citetracer,f62ed6f8bb8d,FAKE_REFERENCE H3,Inferring and Leveraging Parts from Object Shape for Improving Semantic Image Synthesis,CVPR
+citetracer,ed45f4174b1d,FAKE_REFERENCE H2 ; H3,Delivering Trustworthy AI through Formal XAI,AAAI
+citetracer,e7cd759bd676,FAKE_REFERENCE H3,Instance-Aware Domain Generalization for Face Anti-Spoofing,CVPR
+citetracer,f7f69fbbc1dc,FAKE_REFERENCE H3,Local-Global Defense against Unsupervised Adversarial Attacks on Graphs,AAAI
+own,bc227665d950,real_with_errors venue,Uncertainty Weighted Actor-Critic for Offline Reinforcement Learning,ICML
+citetracer,bc227665d950,FAKE_REFERENCE H2 ; H3,Uncertainty Weighted Actor-Critic for Offline Reinforcement Learning,ICML
+citetracer,cb0531f9cf32,FAKE_REFERENCE H3,The Recurrent Neural Tangent Kernel,ICLR
+citetracer,b0a37fb19f6d,FAKE_REFERENCE H1,Is Online Linear Optimization Sufficient for Strategic Robustness?,
+own,f0b9867f6fc5,real_with_errors authors,Active Sampling for Min-Max Fairness,ICML
+bibtex_updater,f0b9867f6fc5,given_name_substitution,Active Sampling for Min-Max Fairness,ICML
+citetracer,f0b9867f6fc5,FAKE_REFERENCE H2 ; H3,Active Sampling for Min-Max Fairness,ICML
+citetracer,d69552899496,FAKE_REFERENCE H3,Deep Homography for Efficient Stereo Image Compression,CVPR
+bibtex_updater,fa13d501c87c,author_mismatch,Capturing Omni-Range Context for Omnidirectional Segmentation,CVPR
+citetracer,fa13d501c87c,FAKE_REFERENCE H2 ; H3,Capturing Omni-Range Context for Omnidirectional Segmentation,CVPR
+citetracer,c9141af99281,FAKE_REFERENCE H3,Robust Dynamic Radiance Fields,CVPR
+own,c252e8ceaebd,chimera authors,Random Feature Attention,ICLR
+bibtex_updater,c252e8ceaebd,given_name_substitution,Random Feature Attention,ICLR
+citetracer,c252e8ceaebd,INSUFFICIENT_EVIDENCE,Random Feature Attention,ICLR
