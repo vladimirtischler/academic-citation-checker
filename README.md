@@ -87,8 +87,6 @@ Plán práce po fázach: ✅ hotové, 🔄 práve prebieha, ⬜ čaká ma.
 ### 3. Implementácia, obrázky a ukážky
 
 - Zdrojové kódy: [notebooks/](notebooks/) (popis nižšie)
-- Spustiteľná ukážka: [notebooks/demo.py](notebooks/demo.py) overí päť príkladov referencií
-  (správna, zlý rok, chiméra, cudzie DOI, vymyslená)
 - Vygenerované obrázky: [results/pilot_2026-12_kaggle-t4/figures/](results/pilot_2026-12_kaggle-t4/figures/)
 - Výsledky: [report pilotu](results/pilot_2026-12_kaggle-t4/report.md),
   [report HALLMARK](results/hallmark_dev_public_sample150/report.md)
