@@ -39,12 +39,9 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 - ✅ analýza: triedy, chybné polia, istota modelu, stabilita
 - ✅ porovnanie s bibtex-updater a CiteTracer
 
-### 4. Overenie presnosti metódy ✅
-- ✅ meranie na vzorke 150 záznamov benchmarku HALLMARK (`dev_public`)
-- ✅ opravy podľa chýb, ktoré meranie odhalilo (skratky miesta publikovania, tvar mien)
-- ✅ nové meranie po opravách
-- ✅ ručná kontrola vzorky referencií z pilotu
-- ✅ záverečné meranie na `test_public` (bez ďalšieho ladenia)
+### 4. Overenie presnosti a výber nástroja ✅
+- ✅ porovnanie vlastnej kontroly s nástrojmi bibtex-updater a CiteTracer na vzorke 150 záznamov benchmarku HALLMARK (`dev_public`)
+- ✅ rozhodnutie: namiesto ďalšieho ladenia vlastnej kontroly **prepoužijeme existujúci nástroj, ktorý už spoľahlivo funguje** – pre nás najlepšia cesta, keďže cieľom práce nie je klasifikátor, ale otázka, prečo model chybné pole vymyslí
 
 ### 5. Hlavný experiment ⬜ ← ďalší krok
 - ⬜ generovanie na RTX 40xx v presnosti bf16, viac tém a vzoriek
