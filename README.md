@@ -11,7 +11,7 @@ Referencie analyzuje pole po poli na modeli **OLMo 3 7B**, ktorý má otvorené 
 ## Obsah
 
 - [Priebežný stav](#priebežný-stav)
-- [Materiály k bodom 1–5](#materiály-k-bodom-15)
+- [Materiály](#materiály)
 - [Ako to funguje](#ako-to-funguje)
 - [Spustenie](#spustenie)
 - [Zdrojové kódy](#zdrojové-kódy)
@@ -61,7 +61,7 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 - ⬜ preklad práce do angličtiny (podľa zadania)
 - ⬜ návrh softvérového diela (kapitola 5), manuál v prílohe
 
-## Materiály k bodom 1–5
+## Materiály
 
 ### 1. Predobhajoba (Projektový seminár 2)
 
@@ -69,12 +69,7 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 - 14 snímok: problém, cieľ, metodika, implementácia, pilot, výsledky, HALLMARK, ďalšie kroky.
   Poznámky pre rečníka sú v súbore PowerPoint.
 
-### 2. Súhlas školiteľa
-
-- [ ] E-mail školiteľa na durikovic@fmph.uniba.sk so súhlasom s kvalitou prezentácie
-  a hodnotením práce (odoslaný: *doplniť dátum*)
-
-### 3. Text diplomovej práce (LaTeX)
+### 2. Text diplomovej práce (LaTeX)
 
 - Aktuálna verzia: [Diplomova_praca.pdf](thesis/Diplomova_praca.pdf) · zdrojový LaTeX:
   [thesis/dokument/](thesis/dokument/) (šablóna FMFI, `main.tex`)
@@ -92,7 +87,7 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
   7. Interpretácia výsledkov a diskusia
   8. Záver
 
-### 4. Implementácia, obrázky a ukážky
+### 3. Implementácia, obrázky a ukážky
 
 - Zdrojové kódy: [notebooks/](notebooks/) (popis nižšie)
 - Spustiteľná ukážka: [notebooks/demo.py](notebooks/demo.py) overí päť príkladov referencií
@@ -113,7 +108,7 @@ Plán práce po fázach: ✅ hotové · 🔄 práve prebieha · ⬜ čaká ma.
 
 ![Istota modelu](results/pilot_2026-12_kaggle-t4/figures/field_min_prob.png)
 
-### 5. Kľúčové preštudované články
+### 4. Kľúčové preštudované články
 
 | článok | o čom je |
 |---|---|
